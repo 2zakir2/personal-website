@@ -93,7 +93,6 @@
 </div>
 
 <main>
-<main>
 <section class="page-hero quran-hero">
     <div class="container">
         <div class="breadcrumb"><a href="../index.html" data-bn="হোম" data-en="Home">হোম</a><span>/</span><span data-bn="কুরআন" data-en="Quran">কুরআন</span></div>
@@ -104,7 +103,7 @@
     </div>
 </section>
 
-<section class="section quran-controls-section">
+<section class="section quran-workspace" id="quranWorkspace">
     <div class="container">
         <div class="quran-toolbar reveal active">
             <div class="quran-search-wrap">
@@ -132,35 +131,46 @@
 
         <div id="quranStatus" class="quran-status" role="status" aria-live="polite"></div>
 
-        <div id="surahGrid" class="surah-grid" aria-label="Surah list">
-            <!-- Surah cards rendered by quran.js -->
-        </div>
-    </div>
-</section>
-
-<section class="section section-alt quran-reader-section" id="readerSection">
-    <div class="container">
-        <div class="reader-shell reveal active" id="readerShell">
-            <div class="reader-top">
-                <button class="btn btn-outline btn-sm" id="backToListBtn" type="button" data-bn="← সূরা তালিকা" data-en="← Surah list">← সূরা তালিকা</button>
-                <div class="reader-title-wrap">
-                    <p class="reader-eyebrow" data-bn="সূরা পাঠ" data-en="Surah reader">সূরা পাঠ</p>
-                    <h2 id="readerTitle" class="reader-title">সূরা নির্বাচন করুন</h2>
-                    <p id="readerMeta" class="reader-meta" data-bn="তালিকা থেকে একটি সূরা খুলুন।" data-en="Open a surah from the list.">তালিকা থেকে একটি সূরা খুলুন।</p>
+        <div class="quran-split" id="quranSplit">
+            <div class="quran-list-pane" id="quranListPane">
+                <div class="pane-head">
+                    <h2 data-bn="সূরা তালিকা" data-en="Surahs">সূরা তালিকা</h2>
+                    <span class="pane-count" data-bn="১১৪টি সূরা" data-en="114 surahs">১১৪টি সূরা</span>
                 </div>
-                <div class="reader-actions">
-                    <label class="reader-label" for="translationSelect" data-bn="অনুবাদ" data-en="Translation">অনুবাদ</label>
-                    <select id="translationSelect" class="quran-input quran-select quran-select-sm">
-                        <option value="bn.bengali" data-bn="মুহিউদ্দীন খান" data-en="Muhiuddin Khan">মুহিউদ্দীন খান</option>
-                        <option value="bn.hoque" data-bn="জহুরুল হক" data-en="Zohurul Hoque">জহুরুল হক</option>
-                    </select>
+                <div id="surahGrid" class="surah-grid" aria-label="Surah list">
+                    <!-- Surah cards rendered by quran.js -->
                 </div>
             </div>
 
-            <div id="ayahStatus" class="quran-status" role="status" aria-live="polite"></div>
-            <div id="ayahList" class="ayah-list">
-                <div class="ayah-empty">
-                    <p data-bn="উপরে থেকে একটি সূরা বেছে নিন — তারপর এখানে আরবি আয়াত, বাংলা উচ্চারণ, বাংলা অর্থ ও অডিও দেখাবে।" data-en="Choose a surah above — Arabic ayahs, Bengali pronunciation, Bengali meaning, and audio will appear here.">উপরে থেকে একটি সূরা বেছে নিন — তারপর এখানে আরবি আয়াত, বাংলা উচ্চারণ, বাংলা অর্থ ও অডিও দেখাবে।</p>
+            <div class="quran-reader-pane" id="readerSection">
+                <div class="reader-shell reveal active" id="readerShell">
+                    <div class="reader-top">
+                        <button class="btn btn-outline btn-sm" id="backToListBtn" type="button" data-bn="← সূরা তালিকা" data-en="← Surah list">← সূরা তালিকা</button>
+                        <div class="reader-title-wrap">
+                            <p class="reader-eyebrow" data-bn="সূরা পাঠ" data-en="Surah reader">সূরা পাঠ</p>
+                            <h2 id="readerTitle" class="reader-title">সূরা নির্বাচন করুন</h2>
+                            <p id="readerMeta" class="reader-meta" data-bn="তালিকা থেকে একটি সূরা খুলুন।" data-en="Open a surah from the list.">তালিকা থেকে একটি সূরা খুলুন।</p>
+                        </div>
+                        <div class="reader-actions">
+                            <label class="reader-label" for="translationSelect" data-bn="অনুবাদ" data-en="Translation">অনুবাদ</label>
+                            <select id="translationSelect" class="quran-input quran-select quran-select-sm">
+                                <option value="bn.bengali" data-bn="মুহিউদ্দীন খান" data-en="Muhiuddin Khan">মুহিউদ্দীন খান</option>
+                                <option value="bn.hoque" data-bn="জহুরুল হক" data-en="Zohurul Hoque">জহুরুল হক</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="reader-bismillah" id="readerBismillah" hidden>
+                        <p class="arabic-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+                        <p class="bn-bismillah" data-bn="শুরু করছি আল্লাহর নামে, যিনি পরম করুণাময়, অতি দয়ালু।" data-en="In the name of Allah, the Most Gracious, the Most Merciful.">শুরু করছি আল্লাহর নামে, যিনি পরম করুণাময়, অতি দয়ালু।</p>
+                    </div>
+
+                    <div id="ayahStatus" class="quran-status" role="status" aria-live="polite"></div>
+                    <div id="ayahList" class="ayah-list">
+                        <div class="ayah-empty">
+                            <p data-bn="বামের তালিকা থেকে একটি সূরা বেছে নিন — তারপর এখানে আরবি আয়াত, বাংলা উচ্চারণ, বাংলা অর্থ ও অডিও দেখাবে।" data-en="Choose a surah from the list — Arabic ayahs, Bengali pronunciation, Bengali meaning, and audio will appear here.">বামের তালিকা থেকে একটি সূরা বেছে নিন — তারপর এখানে আরবি আয়াত, বাংলা উচ্চারণ, বাংলা অর্থ ও অডিও দেখাবে।</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -195,16 +205,6 @@
     </div>
     <audio id="quranAudio" preload="none"></audio>
 </div>
-
-<div class="cookie-banner" id="cookieBanner">
-    <p data-bn="এই ওয়েবসাইট অভিজ্ঞতা উন্নত করতে লোকাল স্টোরেজ (থিম, ভাষা) ব্যবহার করে। আপনি সম্মতি না দিলে কোনো ডেটা সংরক্ষিত হবে না।" data-en="We use local storage (theme, language) to improve your experience. No data is stored if you decline.">এই ওয়েবসাইট অভিজ্ঞতা উন্নত করতে লোকাল স্টোরেজ (থিম, ভাষা) ব্যবহার করে। আপনি সম্মতি না দিলে কোনো ডেটা সংরক্ষিত হবে না।</p>
-    <div class="cookie-actions">
-        <button class="btn btn-primary btn-sm" data-cookie-choice="accepted" data-bn="গ্রহণ করুন" data-en="Accept">গ্রহণ করুন</button>
-        <button class="btn btn-outline btn-sm" data-cookie-choice="rejected" data-bn="প্রত্যাখ্যান করুন" data-en="Decline">প্রত্যাখ্যান করুন</button>
-    </div>
-</div>
-<button class="back-to-top" id="backToTop" aria-label="উপরে যান">↑</button>
-</main>
 
 <footer class="site-footer">
     <div class="container">

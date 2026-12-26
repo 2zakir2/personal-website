@@ -55,10 +55,13 @@
         search: $('#surahSearch'),
         filter: $('#revelationFilter'),
         status: $('#quranStatus'),
+        split: $('#quranSplit'),
+        workspace: $('#quranWorkspace'),
         readerSection: $('#readerSection'),
         backToList: $('#backToListBtn'),
         readerTitle: $('#readerTitle'),
         readerMeta: $('#readerMeta'),
+        bismillah: $('#readerBismillah'),
         translation: $('#translationSelect'),
         ayahStatus: $('#ayahStatus'),
         ayahList: $('#ayahList'),
@@ -208,6 +211,24 @@
 
     /* -------------------- Surah loading & ayah rendering -------------------- */
 
+    /* সূরা বেছে নিলে তালিকা বামে সরে যায় এবং রিডার পাশে খুলে — নিচে স্ক্রল হয় না */
+    function openReader() {
+        if (els.split.classList.contains('open')) return;
+        els.split.classList.add('open');
+        const r = els.split.getBoundingClientRect();
+        if (r.top < 0 || r.top > window.innerHeight * 0.7) {
+            els.workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function closeReader() {
+        els.split.classList.remove('open');
+        const u = new URL(window.location.href);
+        u.searchParams.delete('surah');
+        u.searchParams.delete('ayah');
+        window.history.replaceState({}, '', u.toString());
+    }
+
     function ayahUrl(n, translation) {
         return `${API}/surah/${n}/editions/quran-uthmani,${translation},ar.alafasy`;
     }
@@ -268,6 +289,9 @@
                 : escapeHtml(s.englishName) + ' · ' + escapeHtml(s.englishNameTranslation || '')}</small>`;
 
         els.readerMeta.textContent = `${msg('সূরা নম্বর', 'Surah')} ${s.number} · ${s.ayahs} ${msg('আয়াত', 'Ayahs')} · ${isEn() ? s.revelationType : (s.revelationType === 'Meccan' ? 'মাক্কি' : 'মাদানি')}`;
+
+        // একটিমাত্র বিসমিল্লাহ: সূরা ২–১১৪ (৯ ছাড়া) এর উপরে; সূরা ১-এ ১ম আয়াতেই আছে; সূরা ৯-এ নেই
+        els.bismillah.hidden = (s.number === 1 || s.number === 9);
 
         const focus = state.focusAyah;
         els.ayahList.innerHTML = state.currentAyahs.map((a, i) => {
@@ -493,10 +517,7 @@
     function bindEvents() {
         els.search.addEventListener('input', renderSurahGrid);
         els.filter.addEventListener('change', renderSurahGrid);
-        els.backToList.addEventListener('click', () => {
-            window.history.replaceState({}, '', window.location.pathname);
-            els.readerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+        els.backToList.addEventListener('click', closeReader);
 
         // Delegated click for surah cards + play buttons + ayah play buttons
         document.addEventListener('click', (e) => {
@@ -504,6 +525,7 @@
             if (playBtn) {
                 e.stopPropagation();
                 const n = Number(playBtn.dataset.playSurah);
+                openReader();
                 if (state.currentSurah && state.currentSurah.number === n && state.currentAyahs.length) {
                     playFullSurah(n);
                 } else {
@@ -513,17 +535,16 @@
             }
             const card = e.target.closest('.surah-card[data-surah]');
             if (card) {
-                loadSurah(Number(card.dataset.surah)).then(() => {
-                    els.readerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
+                openReader();
+                loadSurah(Number(card.dataset.surah));
                 return;
             }
             const chip = e.target.closest('.quran-chip[data-surah]');
             if (chip) {
                 const n = Number(chip.dataset.surah);
                 const ayah = chip.dataset.ayah ? Number(chip.dataset.ayah) : null;
+                openReader();
                 loadSurah(n, { ayah, playAyah: Boolean(ayah) });
-                els.readerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 return;
             }
             const ayahPlay = e.target.closest('[data-ayah-play]');
@@ -538,9 +559,8 @@
             const card = e.target.closest('.surah-card[data-surah]');
             if (!card || e.target.closest('[data-play-surah]')) return;
             e.preventDefault();
-            loadSurah(Number(card.dataset.surah)).then(() => {
-                els.readerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
+            openReader();
+            loadSurah(Number(card.dataset.surah));
         });
 
         els.translation.addEventListener('change', () => {
@@ -573,6 +593,7 @@
         const n = Number(params.get('surah'));
         const ayah = params.get('ayah') ? Number(params.get('ayah')) : null;
         if (n >= 1 && n <= 114) {
+            openReader();
             loadSurah(n, { ayah });
         }
     }

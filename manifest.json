@@ -1,0 +1,21 @@
+{
+  "name": "জাকির | ব্যক্তিগত পোর্টফোলিও",
+  "short_name": "জাকির",
+  "description": "বাংলা ও ইংরেজিতে প্রফেশনাল পোর্টফোলিও, কুরআন, গ্যালারি, ব্লগ ও প্রজেক্ট — সম্পূর্ণ ফ্রি ও অফলাইন-রেডি।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "আল-কুরআন", "short_name": "কুরআন", "url": "./quran/index.html" },
+    { "name": "ফটো গ্যালারি", "short_name": "গ্যালারি", "url": "./gallery/index.html" },
+    { "name": "ব্লগ", "short_name": "ব্লগ", "url": "./blog/index.html" }
+  ]
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>১৩৮টি উদবাশ শাখার ম্যাপ লিংক কীভাবে তৈরি করলাম | জাকির</title>
+    <meta name="description" content="শাখার নাম থেকে সরাসরি গুগল ম্যাপ সার্চ লিংক বানানোর ছোট্ট পাইথন স্ক্রিপ্ট ও CSV আউটপুট।">
+    <meta name="theme-color" content="#0f766e">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="১৩৮টি উদবাশ শাখার ম্যাপ লিংক কীভাবে তৈরি করলাম | জাকির">
+    <meta property="og:description" content="শাখার নাম থেকে সরাসরি গুগল ম্যাপ সার্চ লিংক বানানোর ছোট্ট পাইথন স্ক্রিপ্ট ও CSV আউটপুট।">
+    <meta property="og:image" content="https://2zakir2.github.io/personal-website/assets/img/og-cover.jpg">
+    <meta property="og:locale" content="bn_BD">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+    <link rel="manifest" href="../../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    
+</head>
+<body data-page="blog-post" data-root="../../">
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="site-header">
+    <div class="container nav-bar">
+        <a href="../../index.html" class="brand-mark">
+            <span class="brand-icon">জ</span>
+            <span><span data-bn="জাকির" data-en="Jakir">জাকির</span><small class="brand-sub" data-bn="ব্যক্তিগত পোর্টফোলিও" data-en="Personal Portfolio">ব্যক্তিগত পোর্টফোলিও</small></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../../index.html" data-bn="হোম" data-en="Home">হোম</a></li>
+            <li><a href="../../quran/index.html" data-bn="কুরআন" data-en="Quran">কুরআন</a></li>
+            <li><a href="../../gallery/index.html" data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</a></li>
+            <li><a href="../../blog/index.html" class="active" data-bn="ব্লগ" data-en="Blog">ব্লগ</a></li>
+            <li><a href="../../projects.html" data-bn="প্রজেক্ট" data-en="Projects">প্রজেক্ট</a></li>
+            <li><a href="../../about.html" data-bn="সম্পর্কে" data-en="About">সম্পর্কে</a></li>
+            <li><a href="../../faq.html" data-bn="এফএকিউ" data-en="FAQ">এফএকিউ</a></li>
+            <li><a href="../../contact.html" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" data-search-open title="সার্চ (Ctrl+K)" aria-label="সার্চ">🔍</button>
+            <button class="icon-btn" data-theme-toggle title="থিম (Ctrl+D)" aria-label="থিম পরিবর্তন"><span data-theme-icon>🌙</span></button>
+            <button class="icon-btn" data-lang-toggle title="ভাষা পরিবর্তন" aria-label="ভাষা পরিবর্তন">EN</button>
+            <a href="../../contact.html" class="btn btn-primary btn-sm" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+            <button class="icon-btn burger" data-menu-open aria-label="মেনু">☰</button>
+        </div>
+    </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-head">
+        <span class="brand-mark"><span class="brand-icon">জ</span> <span data-bn="জাকির" data-en="Jakir">জাকির</span></span>
+        <button class="icon-btn" data-menu-close aria-label="বন্ধ">✕</button>
+    </div>
+    <ul class="drawer-links">
+        <li><a href="../../index.html" data-bn="হোম" data-en="Home">হোম</a></li>
+            <li><a href="../../quran/index.html" data-bn="কুরআন" data-en="Quran">কুরআন</a></li>
+            <li><a href="../../gallery/index.html" data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</a></li>
+            <li><a href="../../blog/index.html" class="active" data-bn="ব্লগ" data-en="Blog">ব্লগ</a></li>
+            <li><a href="../../projects.html" data-bn="প্রজেক্ট" data-en="Projects">প্রজেক্ট</a></li>
+            <li><a href="../../about.html" data-bn="সম্পর্কে" data-en="About">সম্পর্কে</a></li>
+            <li><a href="../../skills.html" data-bn="স্কিলস" data-en="Skills">স্কিলস</a></li>
+            <li><a href="../../testimonials.html" data-bn="প্রশংসা" data-en="Reviews">প্রশংসা</a></li>
+            <li><a href="../../faq.html" data-bn="এফএকিউ" data-en="FAQ">এফএকিউ</a></li>
+            <li><a href="../../contact.html" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;margin-top:auto;">
+        <button class="icon-btn" data-search-open aria-label="সার্চ">🔍</button>
+        <button class="icon-btn" data-theme-toggle aria-label="থিম"><span data-theme-icon>🌙</span></button>
+        <button class="icon-btn" data-lang-toggle aria-label="ভাষা">EN</button>
+        <a href="../../contact.html" class="btn btn-primary" style="flex:1;" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+    </div>
+</aside>
+
+<div class="search-modal" id="siteSearch" hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="সাইট সার্চ">
+        <div class="search-field">
+            <span>🔍</span>
+            <input type="search" id="siteSearchInput" autocomplete="off"
+                placeholder="সব পেজ, প্রজেক্ট, প্রশ্ন ও লেখা খুঁজুন..." data-bn-ph="সব পেজ, প্রজেক্ট, প্রশ্ন ও লেখা খুঁজুন..." data-en-ph="Search all pages, projects, FAQs &amp; posts..."
+                aria-label="সার্চ">
+            <button class="icon-btn" data-search-close aria-label="বন্ধ" style="width:32px;height:32px;">✕</button>
+        </div>
+        <div class="search-results" id="siteSearchResults">
+            <p class="search-hint" data-bn="টাইপ করুন অথবা Ctrl+K চাপুন। সব কিছু অফলাইনেই খোঁজা যায়।" data-en="Start typing or press Ctrl+K. Everything is searchable offline.">টাইপ করুন অথবা Ctrl+K চাপুন। সব কিছু অফলাইনেই খোঁজা যায়।</p>
+        </div>
+        <div class="search-foot"><span data-bn="আস-সালামু আলাইকুম" data-en="Assalamu Alaikum">আস-সালামু আলাইকুম</span><span>Esc: <span data-bn="বন্ধ" data-en="Close">বন্ধ</span></span></div>
+    </div>
+</div>
+
+<main>
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb"><a href="../../index.html" data-bn="হোম" data-en="Home">হোম</a><span>/</span><a href="../../blog/index.html" data-bn="ব্লগ" data-en="Blog">ব্লগ</a><span>/</span><span data-bn="ব্লগ" data-en="Blog">ব্লগ</span></div>
+        <span class="eyebrow" data-bn="পাইথন ও ডেটা" data-en="Python &amp; Data">পাইথন ও ডেটা</span>
+        <h1 data-bn="১৩৮টি উদবাশ শাখার ম্যাপ লিংক কীভাবে তৈরি করলাম" data-en="Generating 138 Udvash Branch Map Links">১৩৮টি উদবাশ শাখার ম্যাপ লিংক কীভাবে তৈরি করলাম</h1>
+        <p data-bn="২০ ডিসেম্বর ২০২৬ · ৩ মিনিট | 20 Dec 2026 · 3 min" data-en="20 Dec 2026 · 3 min">২০ ডিসেম্বর ২০২৬ · ৩ মিনিট | 20 Dec 2026 · 3 min</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container article">
+        <div class="blog-meta" style="margin-bottom:24px;">
+            <span>📅 ২০ ডিসেম্বর ২০২৬ / 20 Dec 2026</span>
+            <span>⏱ ৩ মিনিট / 3 min</span>
+            <span>🏷 <span data-bn="পাইথন ও ডেটা" data-en="Python &amp; Data">পাইথন ও ডেটা</span></span>
+        </div>
+        <img src="../../assets/img/stock-project-3.jpg" alt="১৩৮টি উদবাশ শাখার ম্যাপ লিংক কীভাবে তৈরি করলাম" class="detail-hero-img">
+        <div class="article-body reveal" style="margin-top:32px;">
+            <p data-lang-block="bn">আস-সালামু আলাইকুম! আজকের লেখায় বিষয়টি সহজভাবে তুলে ধরছি।</p>
+<p data-lang-block="en" hidden>Assalamu Alaikum! Here is a simple walkthrough of today's topic.</p>
+            <h2 data-lang-block="bn">সমস্যা</h2>
+<h2 data-lang-block="en" hidden>The Problem</h2><p data-lang-block="bn">উদবাশ ওয়েবসাইটে শাখার ম্যাপ দেখা যাচ্ছিল না («Map Not Found»)। শিক্ষার্থীদের জন্য সব শাখার ঠিকানা এক জায়গায় চাই ছিল।</p>
+<p data-lang-block="en" hidden>The Udvash website showed «Map Not Found», so students needed all branch addresses collected in one place.</p><h2 data-lang-block="bn">সমাধান</h2>
+<h2 data-lang-block="en" hidden>The Solution</h2><p data-lang-block="bn">শাখার তালিকা সংগ্রহ করে নামটি URL-এনকোড করে <code>https://www.google.com/maps/search/?api=1&query=...</code> ফরম্যাটে ১৩৮টি লিংক তৈরি করি।</p>
+<p data-lang-block="en" hidden>I collected the branch names, URL-encoded each, and built 138 links in the <code>https://www.google.com/maps/search/?api=1&query=...</code> format.</p><h2 data-lang-block="bn">আউটপুট</h2>
+<h2 data-lang-block="en" hidden>Output</h2><p data-lang-block="bn"><code>udvash-branch-maps.html</code> (খোঁজার সুবিধাসহ তালিকা) এবং <code>udvash-branch-maps.csv</code> (স্প্রেডশিটে ব্যবহারযোগ্য) — দুটোই এই রেপোতে আছে।</p>
+<p data-lang-block="en" hidden><code>udvash-branch-maps.html</code> (searchable list) and <code>udvash-branch-maps.csv</code> (spreadsheet-ready) — both are in this repo.</p>
+            <p data-lang-block="bn">আলহামদুলিল্লাহ। কোনো প্রশ্ন বা মতামত থাকলে যোগাযোগ পেজে লিখুন।</p>
+<p data-lang-block="en" hidden>Alhamdulillah. Feel free to share questions or feedback on the contact page.</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:42px;padding-top:24px;border-top:1px solid var(--line);">
+            <a class="btn btn-outline" href="../../blog/index.html" data-bn="← সব লেখা" data-en="← All Posts">← সব লেখা</a>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-outline" href="bilingual-portfolio.html" data-bn="← আগের লেখা" data-en="← Previous">← আগের লেখা</a><a class="btn btn-primary" href="quran-api-portfolio.html" data-bn="পরের লেখা →" data-en="Next →">পরের লেখা →</a></div>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="cta-band reveal">
+            <h2 data-bn="একসাথে কিছু তৈরি করি?" data-en="Let&#x27;s build something together?">একসাথে কিছু তৈরি করি?</h2>
+            <p data-bn="নতুন প্রজেক্ট, ওয়েবসাইট বা সহযোগিতার জন্য যোগাযোগ করুন। আস-সালামু আলাইকুম!" data-en="Get in touch for a new project, website, or collaboration. Assalamu Alaikum!">নতুন প্রজেক্ট, ওয়েবসাইট বা সহযোগিতার জন্য যোগাযোগ করুন। আস-সালামু আলাইকুম!</p>
+            <a href="../../contact.html" class="btn btn-primary" data-bn="যোগাযোগ করুন →" data-en="Get in Touch →">যোগাযোগ করুন →</a>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="../../index.html" class="brand-mark"><span class="brand-icon">জ</span> <span data-bn="জাকির ওয়েবসাইট" data-en="Jakir Website">জাকির ওয়েবসাইট</span></a>
+                <p style="margin-top:14px;" data-bn="বাংলা ও ইংরেজিতে তৈরি প্রফেশনাল ব্যক্তিগত পোর্টফোলিও। সম্পূর্ণ ফ্রি টুলসে নির্মিত।" data-en="A professional bilingual personal portfolio, built entirely with free tools.">বাংলা ও ইংরেজিতে তৈরি প্রফেশনাল ব্যক্তিগত পোর্টফোলিও। সম্পূর্ণ ফ্রি টুলসে নির্মিত।</p>
+            </div>
+            <div>
+                <h4 data-bn="পেজসমূহ" data-en="Pages">পেজসমূহ</h4>
+                <ul>
+                    <li><a href="../../about.html" data-bn="আমার সম্পর্কে" data-en="About Me">আমার সম্পর্কে</a></li>
+                    <li><a href="../../skills.html" data-bn="স্কিলস" data-en="Skills">স্কিলস</a></li>
+                    <li><a href="../../testimonials.html" data-bn="প্রশংসা" data-en="Reviews">প্রশংসা</a></li>
+                    <li><a href="../../faq.html" data-bn="সাধারণ প্রশ্ন" data-en="FAQ">সাধারণ প্রশ্ন</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-bn="নতুন ফিচার" data-en="Features">নতুন ফিচার</h4>
+                <ul>
+                    <li><a href="../../quran/index.html" data-bn="আল-কুরআন (১১৪ সুরা)" data-en="Al-Quran (114 Surahs)">আল-কুরআন (১১৪ সুরা)</a></li>
+                    <li><a href="../../gallery/index.html" data-bn="ফটো গ্যালারি" data-en="Photo Gallery">ফটো গ্যালারি</a></li>
+                    <li><a href="../../blog/index.html" data-bn="ব্লগ / লেখা" data-en="Blog / Writings">ব্লগ / লেখা</a></li>
+                    <li><a href="../../projects.html" data-bn="প্রজেক্ট" data-en="Projects">প্রজেক্ট</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-bn="যোগাযোগ ও ডেমো" data-en="Contact &amp; Demos">যোগাযোগ ও ডেমো</h4>
+                <ul>
+                    <li><a href="../../udvash-branch-maps.html" data-bn="উদবাশ শাখা ম্যাপ" data-en="Udvash Branch Maps">উদবাশ শাখা ম্যাপ</a></li>
+                    <li><a href="../../cag-demo-form.html" data-bn="CAG ফর্ম ডেমো" data-en="CAG Form Demo">CAG ফর্ম ডেমো</a></li>
+                    <li><a href="../../cv-jakir.txt" data-bn="সিভি ডাউনলোড" data-en="Download CV">সিভি ডাউনলোড</a></li>
+                    <li><a href="https://github.com/2zakir2" target="_blank" rel="noopener">GitHub / 2zakir2</a></li>
+                    <li><a href="mailto:zakir@example.com">zakir@example.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-bn="© 2026 জাকির। সব অধিকার সংরক্ষিত।" data-en="© 2026 Jakir. All rights reserved.">© 2026 জাকির। সব অধিকার সংরক্ষিত।</p>
+            <p class="footer-salam">আস-সালামু আলাইকুম ও রহমাতুল্লাহি ও বরকাতুহু</p>
+        </div>
+    </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner">
+    <p data-bn="আপনার অভিজ্ঞতা উন্নত করতে লোকাল স্টোরেজ (থিম, ভাষা) ব্যবহার করা হয়। অস্বীকার করলে কোনো তথ্য সংরক্ষণ হবে না।" data-en="We use local storage (theme, language) to improve your experience. No data is stored if you decline.">আপনার অভিজ্ঞতা উন্নত করতে লোকাল স্টোরেজ (থিম, ভাষা) ব্যবহার করা হয়। অস্বীকার করলে কোনো তথ্য সংরক্ষণ হবে না।</p>
+    <div class="cookie-actions">
+        <button class="btn btn-primary btn-sm" data-cookie-choice="accepted" data-bn="গ্রহণ করুন" data-en="Accept">গ্রহণ করুন</button>
+        <button class="btn btn-outline btn-sm" data-cookie-choice="rejected" data-bn="প্রত্যাখ্যান করুন" data-en="Decline">প্রত্যাখ্যান করুন</button>
+    </div>
+</div>
+<button class="back-to-top" id="backToTop" aria-label="উপরে যান">↑</button>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/search.js"></script>
+
+</body>
+</html>

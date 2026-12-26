@@ -190,4 +190,15 @@
         alert(lang === 'bn' ? `ধন্যবাদ! ${email} সাবস্ক্রাইব করা হয়েছে (লোকাল ডেমো)।` : `Thank you! ${email} subscribed (local demo).`);
         e.target.reset();
     });
+
+    /* ১৪. PWA সার্ভিস ওয়ার্কার (অফলাইন ক্যাশে) */
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        const manifest = $('link[rel="manifest"]')?.getAttribute('href');
+        if (manifest) {
+            const swUrl = manifest.replace(/manifest\.json.*$/, 'sw.js');
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register(swUrl).catch(() => { /* অফলাইন/স্কোপ সীমাবদ্ধতা ইগনোর */ });
+            });
+        }
+    }
 })();

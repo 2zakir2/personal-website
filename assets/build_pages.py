@@ -3,8 +3,12 @@
 চালানো: python assets/build_pages.py
 একই হেডার/ফুটার ও ডিজাইন থেকে ৭টি স্ট্যাটিক HTML পেজ তৈরি করে।
 """
+import sys
 from html import escape
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from site_common import chrome, t, span, ph, page_hero, cta_band
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [
@@ -19,164 +23,6 @@ PAGES = [
 ]
 
 
-def t(bn, en):
-    """বাংলা/ইংরেজি দ্বিভাষিক টেক্সট হেল্পার।"""
-    return f'data-bn="{escape(bn, quote=True)}" data-en="{escape(en, quote=True)}">{escape(bn)}'
-
-
-def span(bn, en):
-    """ট্যাগের ভেতরে ইনলাইন দ্বিভাষিক টেক্সট।"""
-    return f"<span {t(bn, en)}></span>"
-
-
-def ph(bn, en):
-    """placeholder + দ্বিভাষিক অ্যাট্রিবিউট।"""
-    return f'placeholder="{escape(bn, quote=True)}" data-bn-ph="{escape(bn, quote=True)}" data-en-ph="{escape(en, quote=True)}"'
-
-
-def nav_item(page, bn, en, active):
-    cls = ' class="active"' if active else ''
-    return f'<li><a href="{page}"{cls} {t(bn, en)}</a></li>'
-
-
-def chrome(page_id, title, desc, body):
-    nav_html = "\n".join(nav_item(p, bn, en, pid == page_id) for p, pid, bn, en, _, _ in PAGES)
-    drawer_html = "\n".join(
-        f'<li><a href="{p}"{" class=\"active\"" if pid == page_id else ""} {t(bn, en)}</a></li>'
-        for p, pid, bn, en, _, _ in PAGES
-    )
-    return f'''<!DOCTYPE html>
-<html lang="bn">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{escape(title)}</title>
-    <meta name="description" content="{escape(desc)}">
-    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css">
-</head>
-<body data-page="{page_id}">
-<div class="scroll-progress" id="scrollProgress"></div>
-
-<header class="site-header">
-    <div class="container nav-bar">
-        <a href="index.html" class="brand-mark">
-            <span class="brand-icon">জ</span>
-            <span><span {t("জাকির", "Jakir")}></span><small class="brand-sub" {t("ব্যক্তিগত পোর্টফোলিও", "Personal Portfolio")}></small></span>
-        </a>
-        <ul class="nav-links">
-            {nav_html}
-        </ul>
-        <div class="nav-actions">
-            <button class="icon-btn" data-theme-toggle title="থিম (Ctrl+D)" aria-label="থিম পরিবর্তন"><span data-theme-icon>🌙</span></button>
-            <button class="icon-btn" data-lang-toggle title="ভাষা পরিবর্তন" aria-label="ভাষা পরিবর্তন">EN</button>
-            <a href="contact.html" class="btn btn-primary btn-sm" {t("যোগাযোগ", "Contact")}</a>
-            <button class="icon-btn burger" data-menu-open aria-label="মেনু">☰</button>
-        </div>
-    </div>
-</header>
-
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="mobile-drawer" id="mobileDrawer">
-    <div class="drawer-head">
-        <span class="brand-mark"><span class="brand-icon">জ</span> <span {t("জাকির", "Jakir")}></span></span>
-        <button class="icon-btn" data-menu-close aria-label="বন্ধ">✕</button>
-    </div>
-    <ul class="drawer-links">
-        {drawer_html}
-    </ul>
-    <div style="display:flex;gap:10px;margin-top:auto;">
-        <button class="icon-btn" data-theme-toggle aria-label="থিম"><span data-theme-icon>🌙</span></button>
-        <button class="icon-btn" data-lang-toggle aria-label="ভাষা">EN</button>
-        <a href="contact.html" class="btn btn-primary" style="flex:1;" {t("যোগাযোগ", "Contact")}</a>
-    </div>
-</aside>
-
-<main>
-{body}
-</main>
-
-<footer class="site-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div>
-                <a href="index.html" class="brand-mark"><span class="brand-icon">জ</span> <span {t("জাকির ওয়েবসাইট", "Jakir Website")}></span></a>
-                <p style="margin-top:14px;" {t("বাংলা ও ইংরেজিতে তৈরি প্রফেশনাল ব্যক্তিগত পোর্টফোলিও। সম্পূর্ণ ফ্রি টুলসে নির্মিত।", "A professional bilingual personal portfolio, built entirely with free tools.")}</p>
-            </div>
-            <div>
-                <h4 {t("পেজসমূহ", "Pages")}</h4>
-                <ul>
-                    <li><a href="about.html" {t("আমার সম্পর্কে", "About Me")}</a></li>
-                    <li><a href="skills.html" {t("স্কিলস", "Skills")}</a></li>
-                    <li><a href="projects.html" {t("প্রজেক্ট", "Projects")}</a></li>
-                    <li><a href="faq.html" {t("সাধারণ প্রশ্ন", "FAQ")}</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 {t("প্রজেক্ট", "Projects")}</h4>
-                <ul>
-                    <li><a href="udvash-branch-maps.html" {t("উদবাশ শাখা ম্যাপ", "Udvash Branch Maps")}</a></li>
-                    <li><a href="cag-demo-form.html" {t("CAG ফর্ম ডেমো", "CAG Form Demo")}</a></li>
-                    <li><a href="cv-jakir.txt" {t("সিভি ডাউনলোড", "Download CV")}</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 {t("যোগাযোগ", "Get in Touch")}</h4>
-                <ul>
-                    <li><a href="https://github.com/2zakir2" target="_blank" rel="noopener">GitHub / 2zakir2</a></li>
-                    <li><a href="mailto:zakir@example.com">zakir@example.com</a></li>
-                    <li><a href="contact.html" {t("বার্তা পাঠান", "Send a Message")}</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p {t("© 2026 জাকির। সব অধিকার সংরক্ষিত।", "© 2026 Jakir. All rights reserved.")}</p>
-            <p class="footer-salam">আস-সালামু আলাইকুম ও রহমাতুল্লাহি ও বরকাতুহু</p>
-        </div>
-    </div>
-</footer>
-
-<div class="cookie-banner" id="cookieBanner">
-    <p {t("আপনার অভিজ্ঞতা উন্নত করতে লোকাল স্টোরেজ (থিম, ভাষা) ব্যবহার করা হয়। অস্বীকার করলে কোনো তথ্য সংরক্ষণ হবে না।", "We use local storage (theme, language) to improve your experience. No data is stored if you decline.")}</p>
-    <div class="cookie-actions">
-        <button class="btn btn-primary btn-sm" data-cookie-choice="accepted" {t("গ্রহণ করুন", "Accept")}</button>
-        <button class="btn btn-outline btn-sm" data-cookie-choice="rejected" {t("প্রত্যাখ্যান করুন", "Decline")}</button>
-    </div>
-</div>
-<button class="back-to-top" id="backToTop" aria-label="উপরে যান">↑</button>
-
-<script src="assets/js/main.js"></script>
-</body>
-</html>
-'''
-
-
-def page_hero(bn_label, en_label, bn_title, en_title, bn_desc, en_desc, crumb):
-    return f'''<section class="page-hero">
-    <div class="container">
-        <div class="breadcrumb"><a href="index.html" {t("হোম", "Home")}</a><span>/</span><span {t(crumb[0], crumb[1])}></span></div>
-        <span class="eyebrow" {t(bn_label, en_label)}></span>
-        <h1 {t(bn_title, en_title)}</h1>
-        <p {t(bn_desc, en_desc)}</p>
-    </div>
-</section>'''
-
-
-def cta_band():
-    return f'''<section class="section">
-    <div class="container">
-        <div class="cta-band reveal">
-            <h2 {t("একসাথে কিছু তৈরি করি?", "Let's build something together?")}</h2>
-            <p {t("নতুন প্রজেক্ট, ওয়েবসাইট বা সহযোগিতার জন্য যোগাযোগ করুন। আস-সালামু আলাইকুম!", "Get in touch for a new project, website, or collaboration. Assalamu Alaikum!")}</p>
-            <a href="contact.html" class="btn btn-primary" {t("যোগাযোগ করুন →", "Get in Touch →")}</a>
-        </div>
-    </div>
-</section>'''
-
-
 # ------------------------------------------------------------------
 # ১. হোম
 # ------------------------------------------------------------------
@@ -184,7 +30,7 @@ home = f'''<section class="hero">
     <div class="container hero-grid">
         <div class="reveal active">
             <span class="eyebrow">✨ {span("আস-সালামু আলাইকুম", "Assalamu Alaikum")}</span>
-            <h1><span class="salam" {t("আস-সালামু আলাইকুম", "Assalamu Alaikum")}></span>{span("আমি জাকির, একজন ওয়েব ডেভেলপার", "I am Jakir, a Web Developer")}</h1>
+            <h1><span class="salam" {t("আস-সালামু আলাইকুম", "Assalamu Alaikum")}</span>{span("আমি জাকির, একজন ওয়েব ডেভেলপার", "I am Jakir, a Web Developer")}</h1>
             <p class="hero-lead" {t("বাংলা ও ইংরেজিতে পরিষ্কার, দ্রুত ও আধুনিক ওয়েবসাইট তৈরি করি। ওপেন সোর্স, লোকাল AI এবং ফ্রি টুলস দিয়ে কাজ করতে ভালোবাসি।", "I build clean, fast, modern websites in Bengali and English. I love working with open source, local AI, and free tools.")}</p>
             <div class="hero-cta">
                 <a href="projects.html" class="btn btn-primary" {t("প্রজেক্ট দেখুন →", "View Projects →")}</a>
@@ -206,7 +52,7 @@ home = f'''<section class="hero">
                 <img src="assets/img/stock-hero.jpg" alt="ডেমো ফটো" hidden>
             </div>
             <div class="media-caption">
-                <span id="mediaCaption" {t("জাকির | পোর্টফোলিও শোকেস (ডেমো ভিডিও)", "Jakir | Portfolio Showcase (Demo Video)")}></span>
+                <span id="mediaCaption" {t("জাকির | পোর্টফোলিও শোকেস (ডেমো ভিডিও)", "Jakir | Portfolio Showcase (Demo Video)")}</span>
                 <small>{span("নিচের ছবিতে ক্লিক করুন", "Click a thumbnail")}</small>
             </div>
             <div class="media-thumbs">
@@ -231,6 +77,33 @@ home = f'''<section class="hero">
 <section class="section">
     <div class="container">
         <div class="section-head reveal">
+            <span class="eyebrow" {t("✨ নতুন ফিচার", "✨ New Features")}</span>
+            <h2 {t("কুরআন, গ্যালারি ও ব্লগ", "Quran, Gallery & Blog")}</h2>
+            <p {t("সবকিছু ফ্রি API ও ফ্রি রিসোর্স দিয়ে — অফলাইনেও ব্যবহারযোগ্য", "All powered by free APIs and free resources — usable offline too")}</p>
+        </div>
+        <div class="grid-3">
+            <a class="card reveal" href="quran/index.html" style="display:block;">
+                <div class="card-icon">📖</div>
+                <h3 {t("আল-কুরআন করীম (১১৪ সুরা)", "Al-Quran (114 Surahs)")}</h3>
+                <p {t("আরবি, বাংলা উচ্চারণ, মুহিউদ্দীন খানের বাংলা অনুবাদ ও তিলাওয়াতের অডিওসহ।", "Arabic, Bengali pronunciation, Muhiuddin Khan's Bengali translation, and recitation audio.")}</p>
+            </a>
+            <a class="card reveal" href="gallery/index.html" style="display:block;">
+                <div class="card-icon">🖼️</div>
+                <h3 {t("ফটো গ্যালারি + লাইটবক্স", "Photo Gallery + Lightbox")}</h3>
+                <p {t("৩০টি ফ্রি র‍্যান্ডম স্টক ছবি, ক্যাটাগরি ফিল্টার ও জুম ভিউ।", "30 free random stock photos with category filters and zoom view.")}</p>
+            </a>
+            <a class="card reveal" href="blog/index.html" style="display:block;">
+                <div class="card-icon">✍️</div>
+                <h3 {t("ব্লগ ও গাইড", "Blog & Guides")}</h3>
+                <p {t("লোকাল AI, ওয়েব ডিজাইন ও ফ্রি টুলস নিয়ে দ্বিভাষিক লেখা।", "Bilingual write-ups on local AI, web design, and free tools.")}</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head reveal">
             <span class="eyebrow" {t("নির্বাচিত কাজ", "Selected Work")}</span>
             <h2 {t("ফিচার্ড প্রজেক্ট", "Featured Projects")}</h2>
             <p {t("বাস্তব সমস্যা সমাধানে তৈরি কয়েকটি প্রজেক্ট (ডেমো ছবিসহ)", "A few projects built to solve real problems (with demo imagery)")}</p>
@@ -252,7 +125,7 @@ home = f'''<section class="hero">
     </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
     <div class="container">
         <div class="section-head reveal"><span class="eyebrow" {t("পদ্ধতি", "Process")}</span><h2 {t("কীভাবে কাজ করি", "How I Work")}</h2></div>
         <div class="grid-3">
@@ -377,22 +250,22 @@ skills = page_hero("দক্ষতা", "Expertise", "আমার স্কি
 project_items = [
     ("web", "assets/img/stock-project-1.jpg", "মাল্টি-পেজ পোর্টফোলিও", "Multi-page Portfolio",
      "৭টি আলাদা পেজ, দ্বিভাষিক, ডার্ক মোড, ডেমো ফটো ও ভিডিওসহ প্রফেশনাল ওয়েবসাইট।",
-     "A 7-page bilingual professional site with dark mode, demo photos, and video.", "index.html", "HTML/CSS/JS"),
+     "A 7-page bilingual professional site with dark mode, demo photos, and video.", "projects/portfolio.html", "HTML/CSS/JS"),
     ("tool", "assets/img/stock-project-3.jpg", "উদবাশ শাখা ম্যাপ (১৩৮)", "Udvash Branch Maps (138)",
      "সারাদেশের ১৩৮টি উদবাশ শাখার গুগল ম্যাপ সার্চ লিংক ও CSV তালিকা।",
-     "Google Maps search links and a CSV list for 138 Udvash branches.", "udvash-branch-maps.html", "Python/HTML"),
+     "Google Maps search links and a CSV list for 138 Udvash branches.", "projects/udvash-branch-maps.html", "Python/HTML"),
     ("demo", "assets/img/stock-project-4.jpg", "CAG আবেদন ফর্ম ডেমো", "CAG Application Form Demo",
      "Junior Auditor আবেদন ফর্মের মূল ডিজাইন অনুসারে অফলাইন ডেমো (জমা দেওয়া হয়নি)।",
-     "Offline demo matching the Junior Auditor form design (never submitted).", "cag-demo-form.html", "HTML/CSS/JS"),
+     "Offline demo matching the Junior Auditor form design (never submitted).", "projects/cag-demo-form.html", "HTML/CSS/JS"),
     ("web", "assets/img/demo-project-2.jpg", "ডেমো ভিডিও শোকেস", "Demo Video Showcase",
      "স্টক ও AI ছবি দিয়ে লোকাল ffmpeg দিয়ে তৈরি ৮ সেকেন্ডের MP4 শোকেস ভিডিও।",
-     "An 8-second MP4 showcase reel made locally with stock and AI images.", "assets/video/demo-showcase.mp4", "Python/ffmpeg"),
+     "An 8-second MP4 showcase reel made locally with stock and AI images.", "projects/demo-video.html", "Python/ffmpeg"),
     ("tool", "assets/img/demo-project-3.jpg", "অ্যানিমেশন জেনারেটর", "Animation Generator",
      "Pillow ব্যবহার করে ছোট GIF অ্যানিমেশন তৈরির পাইথন স্ক্রিপ্ট।",
-     "A Python script that generates small animated GIFs with Pillow.", "make_demo_anim.py", "Python"),
+     "A Python script that generates small animated GIFs with Pillow.", "projects/animation-generator.html", "Python"),
     ("demo", "assets/img/demo-project-4.jpg", "ডেমো মিডিয়া সেট", "Demo Media Set",
      "ফ্রি র‍্যান্ডম স্টক ছবি ও AI জেনারেটেড ছবির ক্রপ/গ্রেডেড সংগ্রহ।",
-     "A curated set of free random stock and AI-generated demo imagery.", "assets/make_media.py", "Pillow"),
+     "A curated set of free random stock and AI-generated demo imagery.", "projects/demo-media.html", "Pillow"),
 ]
 cards = "\n".join(f'''<article class="project-card reveal" data-category="{cat}">
     <div class="project-media"><img src="{img}" alt="{escape(bn)}" loading="lazy"><div class="tag-row"><span class="tag">{escape(cat_label)}</span></div></div>
@@ -454,9 +327,9 @@ reviews = [
 ]
 review_cards = "\n".join(f'''<div class="card reveal">
     <div class="quote-mark">“</div>
-    <p style="color:var(--muted);" {t(bn, en)}></p>
+    <p style="color:var(--muted);" {t(bn, en)}</p>
     <div class="stars">{"★" * stars}{"☆" * (5 - stars)}</div>
-    <div class="author"><div class="avatar">{initial}</div><div><strong>{escape(name)}</strong><small {t(role_bn, role_en)}></small></div></div>
+    <div class="author"><div class="avatar">{initial}</div><div><strong>{escape(name)}</strong><small {t(role_bn, role_en)}</small></div></div>
 </div>''' for initial, name, role_bn, role_en, stars, bn, en in reviews)
 
 testimonials = page_hero("মতামত", "Feedback", "অন্যদের কথা", "Testimonials",
@@ -504,9 +377,18 @@ faqs = [
     ("যোগাযোগ ফর্ম কি আসলেই মেসেজ পাঠায়?", "Does the contact form actually send messages?",
      "এটি একটি লোকাল ডেমো ফর্ম — ব্রাউজারে নিশ্চিতকরণ দেখায়, সার্ভারে পাঠায় না। সরাসরি ইমেইল বা GitHub-এ যোগাযোগ করতে পারেন।",
      "It is a local demo form — it shows a confirmation in the browser but does not send to a server. Please use email or GitHub for real messages."),
+    ("কুরআনের ১১৪ সুরা কীভাবে কাজ করে? কোনো খরচ লাগে?", "How do the 114 Quran surahs work? Any cost?",
+     "ফ্রি ও ওপেন <code>api.alquran.cloud</code> থেকে আরবি উসমানী লেখা, ল্যাটিন উচ্চারণ, মুহিউদ্দীন খানের বাংলা অনুবাদ ও আয়াতভিত্তিক অডিও আনা হয়; পুরো সুরার MP3 Quran Central CDN থেকে। কোনো API কী বা খরচ নেই। বাংলা ফোনেটিক উচ্চারণ আনুমানিক — নিখুঁত তিলাওয়াতের জন্য অডিও শুনুন। <code>quran/index.html</code> দেখুন।",
+     "Free open <code>api.alquran.cloud</code> supplies Uthmani Arabic, Latin transliteration, Muhiuddin Khan's Bengali translation, and per-ayah audio; full-surah MP3 comes from Quran Central CDN. No key or cost. Bengali phonetic pronunciation is approximate — rely on audio for exact recitation. See <code>quran/index.html</code>."),
+    ("সাইট-ওয়াইড সার্চ ও গ্যালারি কোথায়?", "Where is site-wide search and the gallery?",
+     "হেডারের 🔍 বাটন বা <code>Ctrl + K</code> চাপলে সব পেজে অফলাইন সার্চ চলে। ফ্রি র‍্যান্ডম স্টক ছবির গ্যালারি ও লাইটবক্স পাবেন <code>gallery/index.html</code>-এ।",
+     "Click 🔍 in the header or press <code>Ctrl + K</code> for offline search across all pages. The free random stock photo gallery with lightbox is at <code>gallery/index.html</code>."),
+    ("PWA ও সাব ফোল্ডার মানে কী?", "What about PWA and subfolders?",
+     "<code>manifest.json</code> ও <code>sw.js</code> দিয়ে সাইটটি মোবাইল/ডেস্কটপে অ্যাপ হিসেবে ইনস্টল করা যায় এবং দেখা পেজ অফলাইনে থাকে। নতুন ফিচারগুলো <code>quran/</code>, <code>gallery/</code>, <code>blog/</code>, <code>projects/</code> সাবফোল্ডারে সাজানো; মূল ৭ পেজ রুটেই আছে।",
+     "<code>manifest.json</code> and <code>sw.js</code> make the site installable as an app and cache visited pages offline. New features live in <code>quran/</code>, <code>gallery/</code>, <code>blog/</code>, and <code>projects/</code> subfolders while the original 7 pages stay at root."),
 ]
 faq_html = "\n".join(f'''<div class="faq-item reveal">
-    <button class="faq-q" aria-expanded="false"><span {t(bn, en)}></span><span class="plus">+</span></button>
+    <button class="faq-q" aria-expanded="false"><span {t(bn, en)}</span><span class="plus">+</span></button>
     <div class="faq-a"><div class="faq-a-inner">
         <p data-lang-block="bn">{ans_bn}</p>
         <p data-lang-block="en" hidden>{ans_en}</p>

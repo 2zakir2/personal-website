@@ -1,135 +1,413 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" dir="auto">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>আমার ওয়েবসাইট | ব্যক্তিগত পোর্টফোলিও</title>
-    <link rel="stylesheet" href="style.css">
+    <title>জাকির | ব্যক্তিগত ওয়েবসাইট</title>
+    <meta name="description" content="জাকিরের ব্যক্তিগত পোর্টফোলিও ওয়েবসাইট - বাংলা ও ইংরেজিতে">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Bengali:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- কুকিজ কনসেন্ট ব্যানার -->
+    <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="কুকিজ সম্মতি">
+        <div class="cookie-content">
+            <p data-bn="আপনার অভিজ্ঞতা উন্নত করতে আমরা লোকাল স্টোরেজ ও কুকিজ ব্যবহার করি। অস্বীকার করলে কোনো তথ্য সংরক্ষণ হবে না।"
+               data-en="We use local storage and cookies to improve your experience. No data is stored if you decline.">আপনার অভিজ্ঞতা উন্নত করতে আমরা লোকাল স্টোরেজ ও কুকিজ ব্যবহার করি। অস্বীকার করলে কোনো তথ্য সংরক্ষণ হবে না।</p>
+            <div class="cookie-actions">
+                <button id="acceptCookies" class="btn btn-small btn-primary" data-bn="গ্রহণ করুন" data-en="Accept">গ্রহণ করুন</button>
+                <button id="rejectCookies" class="btn btn-small btn-outline" data-bn="প্রত্যাখ্যান করুন" data-en="Decline">প্রত্যাখ্যান করুন</button>
+            </div>
+        </div>
+    </div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
+    <!-- স্ক্রল প্রগ্রেস বার -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ন্যাভিগেশন -->
+    <nav class="navbar" id="navbar">
         <div class="container nav-container">
-            <div class="logo">আমার ওয়েবসাইট</div>
-            <ul class="nav-links">
-                <li><a href="#home">হোম</a></li>
-                <li><a href="#about">সম্পর্কে</a></li>
-                <li><a href="#projects">প্রজেক্ট</a></li>
-                <li><a href="#contact">যোগাযোগ</a></li>
+            <div class="logo" id="siteLogo" onclick="window.scrollTo({top:0, behavior:'smooth'})">জাকির ওয়েবসাইট</div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link" data-bn="হোম" data-en="Home">হোম</a></li>
+                <li><a href="#about" class="nav-link" data-bn="সম্পর্কে" data-en="About">সম্পর্কে</a></li>
+                <li><a href="#skills" class="nav-link" data-bn="স্কিলস" data-en="Skills">স্কিলস</a></li>
+                <li><a href="#projects" class="nav-link" data-bn="প্রজেক্ট" data-en="Projects">প্রজেক্ট</a></li>
+                <li><a href="#testimonials" class="nav-link" data-bn="প্রশংসা" data-en="Reviews">প্রশংসা</a></li>
+                <li><a href="#faq" class="nav-link" data-bn="এফএকিউ" data-en="FAQ">এফএকিউ</a></li>
+                <li><a href="#contact" class="nav-link" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a></li>
             </ul>
-            <div class="burger">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+
+            <div class="nav-right">
+                <button id="themeToggle" class="theme-toggle" aria-label="থিম পরিবর্তন করুন" title="ডার্ক/লাইট মোড (Ctrl+D)">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="langToggle" class="lang-toggle" aria-label="ভাষা পরিবর্তন করুন" title="বাংলা/ইংরেজি">EN</button>
+                <div class="burger" id="burger" aria-label="মেনু">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- মোবাইল মেনু -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span class="logo">জাকির</span>
+            <button id="closeMenu" class="close-menu" aria-label="মেনু বন্ধ করুন">✕</button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home" class="mobile-nav-link" data-bn="হোম" data-en="Home">হোম</a></li>
+            <li><a href="#about" class="mobile-nav-link" data-bn="সম্পর্কে" data-en="About">সম্পর্কে</a></li>
+            <li><a href="#skills" class="mobile-nav-link" data-bn="স্কিলস" data-en="Skills">স্কিলস</a></li>
+            <li><a href="#projects" class="mobile-nav-link" data-bn="প্রজেক্ট" data-en="Projects">প্রজেক্ট</a></li>
+            <li><a href="#testimonials" class="mobile-nav-link" data-bn="প্রশংসা" data-en="Reviews">প্রশংসা</a></li>
+            <li><a href="#faq" class="mobile-nav-link" data-bn="এফএকিউ" data-en="FAQ">এফএকিউ</a></li>
+            <li><a href="#contact" class="mobile-nav-link" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <button id="mobileThemeToggle" class="theme-toggle" aria-label="থিম পরিবর্তন করুন">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- হিরো সেকশন -->
     <section id="home" class="hero">
         <div class="container hero-content">
-            <h1>নমস্কার, আমি <span class="highlight">আমার ওয়েবসাইট</span></h1>
-            <p class="subtitle">বাংলা ও ইংরেজিতে তৈরি আধুনিক ও स्म吞ניים ওয়েব পোর্টফোলিও</p>
-            <a href="#projects" class="btn btn-primary">আমার কাজগুলো দেখুন</a>
-            <a href="#contact" class="btn btn-outline">যোগাযোগ করুন</a>
+            <div class="hero-badge" data-bn="নতুন প্রজেক্ট উপলব্ধ ✨" data-en="New projects available ✨">নতুন প্রজেক্ট উপলব্ধ ✨</div>
+            <h1 class="hero-title">
+                <span class="greeting" id="heroGreeting">আস-সালামু আলাইকুম</span>, <span data-bn="আমি" data-en="I am">আমি</span>
+                <span class="highlight">জাকির</span>
+                <span class="cursor" id="cursor" aria-hidden="true"></span>
+            </h1>
+            <p class="hero-subtitle" data-bn="বাংলা ও ইংরেজিতে তৈরি আধুনিক ব্যক্তিগত পোর্টফোলিও ওয়েবসাইট"
+               data-en="A modern personal portfolio website in Bengali and English">বাংলা ও ইংরেজিতে তৈরি আধুনিক ব্যক্তিগত পোর্টফোলিও ওয়েবসাইট</p>
+
+            <div class="hero-date-time">
+                <span id="currentDate"></span>
+                <span class="divider">|</span>
+                <span id="currentTime"></span>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary btn-lg" data-bn="আমার কাজগুলো দেখুন" data-en="View my work">আমার কাজগুলো দেখুন</a>
+                <a href="#contact" class="btn btn-outline btn-lg" data-bn="যোগাযোগ করুন" data-en="Get in touch">যোগাযোগ করুন</a>
+                <a href="cv-jakir.txt" download="cv-jakir.txt" class="btn btn-outline btn-lg" id="downloadCV" data-bn="সিভি ডাউনলোড" data-en="Download CV">সিভি ডাউনলোড</a>
+            </div>
+
+            <div class="hero-social">
+                <a href="https://github.com/2zakir2" target="_blank" rel="noopener" aria-label="গিটহাব" title="GitHub">🐙</a>
+                <a href="https://www.linkedin.com/in/2zakir2" target="_blank" rel="noopener" aria-label="লিংকডইন" title="LinkedIn">💼</a>
+                <a href="mailto:zakir@example.com" aria-label="ইমেইল" title="Email">📧</a>
+                <a href="#contact" aria-label="বার্তা পাঠান" title="Message">✉️</a>
+            </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container section-title">
-            <h2>আমার সম্পর্কে</h2>
-            <p class="underline"></p>
+    <!-- সম্পর্কে -->
+    <section id="about" class="about reveal">
+        <div class="container section-header">
+            <h2 class="section-title" data-bn="আমার সম্পর্কে" data-en="About Me">আমার সম্পর্কে</h2>
+            <div class="section-line"></div>
+            <p class="section-desc" data-bn="বাংলা ও ইংরেজি উভয় ভাষায় তৈরি একটি ব্যক্তিগত পোর্টফোলিও"
+               data-en="A personal portfolio built in both Bengali and English">বাংলা ও ইংরেজি উভয় ভাষায় তৈরি একটি ব্যক্তিগত পোর্টফোলিও</p>
         </div>
-        <div class="container about-content">
-            <div class="about-text">
-                <p>আমি একজন ডেভেলপার। ওপেনকোড এবং গিটহাব ব্যবহার করে আমার প্রজেক্টগুলো তৈরি ও ম্যানেজ করি। ওপেন সোর্স এবং ব nationals প্রজেক্টে কাজ করতে আমি পছন্দ করি।</p>
-                <ul class="skills">
-                    <li>HTML5 & CSS3</li>
-                    <li>JavaScript (ES6+)</li>
-                    <li>Node.js</li>
-                    <li>Python</li>
-                    <li>Git & GitHub</li>
-                    <li>Ollama (Local AI)</li>
+        <div class="container about-grid">
+            <div class="about-text reveal-child">
+                <p data-bn="আস-সালামু আলাইকুম! আমি জাকির। ওপেনকোড এবং গিটহাব ব্যবহার করে আমার প্রজেক্টগুলো তৈরি ও ম্যানেজ করি। ওপেন সোর্স এবং ব্যক্তিগত প্রজেক্টে কাজ করতে আমি পছন্দ করি।"
+                   data-en="Assalamu Alaikum! I am Jakir. I build and manage my projects using OpenCode and GitHub. I enjoy working on open-source and personal projects.">আস-সালামু আলাইকুম! আমি জাকির। ওপেনকোড এবং গিটহাব ব্যবহার করে আমার প্রজেক্টগুলো তৈরি ও ম্যানেজ করি। ওপেন সোর্স এবং ব্যক্তিগত প্রজেক্টে কাজ করতে আমি পছন্দ করি।</p>
+                <p data-bn="এই ওয়েবসাইটটি সম্পূর্ণ ফ্রি টুলস ব্যবহার করে তৈরি করা হয়েছে এবং আপনার লোকাল মেশিনে চালানো যায়।"
+                   data-en="This website is built entirely with free tools and runs on your local machine.">এই ওয়েবসাইটটি সম্পূর্ণ ফ্রি টুলস ব্যবহার করে তৈরি করা হয়েছে এবং আপনার লোকাল মেশিনে চালানো যায়।</p>
+                <ul class="about-list">
+                    <li><strong data-bn="নাম:" data-en="Name:">নাম:</strong> জাকির</li>
+                    <li><strong data-bn="গিটহাব:" data-en="GitHub:">গিটহাব:</strong> <a href="https://github.com/2zakir2" target="_blank" rel="noopener">github.com/2zakir2</a></li>
+                    <li><strong data-bn="লোকেশন:" data-en="Location:">লোকেশন:</strong> <span data-bn="বাংলাদেশ" data-en="Bangladesh">বাংলাদেশ</span></li>
+                    <li><strong data-bn="ভাষা:" data-en="Languages:">ভাষা:</strong> <span data-bn="বাংলা, ইংরেজি" data-en="Bengali, English">বাংলা, ইংরেজি</span></li>
                 </ul>
             </div>
-            <div class="about-image">
-                <div class="placeholder-img">ছবি یہاں থাকবে</div>
+            <div class="about-image reveal-child">
+                <div class="about-img-wrapper">
+                    <div class="placeholder-img" data-bn="আপনার ছবি এখানে বসাতে পারেন" data-en="Place your photo here">আপনার ছবি এখানে বসাতে পারেন</div>
+                    <div class="about-badge" data-bn="ওয়েব ডেভেলপার" data-en="Web Developer">ওয়েব ডেভেলপার</div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container section-title">
-            <h2>আমার প্রজেক্ট</h2>
-            <p class="underline"></p>
+    <!-- স্ট্যাটস -->
+    <section id="stats" class="stats reveal">
+        <div class="container stats-grid">
+            <div class="stat-item reveal-child">
+                <div class="stat-number" data-target="5">0</div>
+                <div class="stat-label" data-bn="প্রজেক্ট" data-en="Projects">প্রজেক্ট</div>
+            </div>
+            <div class="stat-item reveal-child">
+                <div class="stat-number" data-target="3">0</div>
+                <div class="stat-label" data-bn="বছর অভিজ্ঞতা" data-en="Years of Experience">বছর অভিজ্ঞতা</div>
+            </div>
+            <div class="stat-item reveal-child">
+                <div class="stat-number" data-target="100">0</div>
+                <div class="stat-label" data-bn="সন্তুষ্টি %" data-en="Satisfaction %">সন্তুষ্টি %</div>
+            </div>
+            <div class="stat-item reveal-child">
+                <div class="stat-number" data-target="10">0</div>
+                <div class="stat-label" data-bn="সম্পন্ন কাজ" data-en="Deliverables">সম্পন্ন কাজ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- স্কিলস -->
+    <section id="skills" class="skills reveal">
+        <div class="container section-header">
+            <h2 class="section-title" data-bn="আমার স্কিলস" data-en="My Skills">আমার স্কিলস</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="container skills-grid reveal-child">
+            <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">HTML5 & CSS3</span><span class="skill-percent">95%</span></div>
+                <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">JavaScript</span><span class="skill-percent">85%</span></div>
+                <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Python</span><span class="skill-percent">75%</span></div>
+                <div class="skill-bar"><div class="skill-progress" data-width="75%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Node.js</span><span class="skill-percent">70%</span></div>
+                <div class="skill-bar"><div class="skill-progress" data-width="70%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Git & GitHub</span><span class="skill-percent">90%</span></div>
+                <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Ollama (Local AI)</span><span class="skill-percent">65%</span></div>
+                <div class="skill-bar"><div class="skill-progress" data-width="65%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- প্রজেক্ট -->
+    <section id="projects" class="projects reveal">
+        <div class="container section-header">
+            <h2 class="section-title" data-bn="আমার প্রজেক্ট" data-en="My Projects">আমার প্রজেক্ট</h2>
+            <div class="section-line"></div>
+            <p class="section-desc" data-bn="গিটহাবে প্রকাশিত ও লোকাল প্রজেক্টসমূহ" data-en="Projects published on GitHub and built locally">গিটহাবে প্রকাশিত ও লোকাল প্রজেক্টসমূহ</p>
         </div>
         <div class="container projects-grid">
-            <div class="project-card">
-                <div class="project-img placeholder-img">প্রজেক্ট ১</div>
-                <div class="project-info">
-                    <h3>উদবাশ শাখা ম্যাপ</h3>
-                    <p>১৩৮টি উদবাশ শাখার গুগল ম্যাপ লিংক সংগ্রহের ওয়েবসাইট</p>
-                    <a href="udvash-branch-maps.html" target="_blank" class="project-link">দেখুন →</a>
+            <div class="project-card reveal-child">
+                <div class="project-img-wrapper">
+                    <div class="project-img placeholder-img">উদবাশ শাখা ম্যাপ</div>
+                    <div class="project-overlay">
+                        <h3>উদবাশ শাখা ম্যাপ</h3>
+                        <p data-bn="১৩৮টি উদবাশ শাখার গুগল ম্যাপ লিংক" data-en="Google Maps links for 138 Udvash branches">১৩৮টি উদবাশ শাখার গুগল ম্যাপ লিংক</p>
+                        <a href="udvash-branch-maps.html" target="_blank" class="project-btn" data-bn="দেখুন →" data-en="View →">দেখুন →</a>
+                    </div>
                 </div>
             </div>
-            <div class="project-card">
-                <div class="project-img placeholder-img">প্রজেক্ট ২</div>
-                <div class="project-info">
-                    <h3>CAG আবেদন ফর্ম</h3>
-                    <p>কন্ট্রোলার এ্যান্ড অডিটর জেনারেল আবেদন ফরম ডেমো</p>
-                    <a href="cag-demo-form.html" target="_blank" class="project-link">দেখুন →</a>
+            <div class="project-card reveal-child">
+                <div class="project-img-wrapper">
+                    <div class="project-img placeholder-img">CAG আবেদন ফর্ম</div>
+                    <div class="project-overlay">
+                        <h3>CAG আবেদন ফর্ম</h3>
+                        <p data-bn="কন্ট্রোলার এ্যান্ড অডিটর জেনারেল আবেদন ফরম ডেমো" data-en="CAG Junior Auditor application form demo">কন্ট্রোলার এ্যান্ড অডিটর জেনারেল আবেদন ফরম ডেমো</p>
+                        <a href="cag-demo-form.html" target="_blank" class="project-btn" data-bn="দেখুন →" data-en="View →">দেখুন →</a>
+                    </div>
                 </div>
             </div>
-            <div class="project-card">
-                <div class="project-img placeholder-img">প্রজেক্ট ৩</div>
-                <div class="project-info">
-                    <h3>লোকাল ওয়েবসাইট</h3>
-                    <p>এই ওয়েবসাইটটি সরাসরি আপনার কম্পিউটারে চালু করে দেখতে পারবেন</p>
-                    <a href="#" class="project-link">দেখুন →</a>
+            <div class="project-card reveal-child">
+                <div class="project-img-wrapper">
+                    <div class="project-img placeholder-img">ব্যক্তিগত ওয়েবসাইট</div>
+                    <div class="project-overlay">
+                        <h3 data-bn="ব্যক্তিগত ওয়েবসাইট" data-en="Personal Website">ব্যক্তিগত ওয়েবসাইট</h3>
+                        <p data-bn="বাংলা ও ইংরেজিতে তৈরি পোর্টফোলিও" data-en="Bilingual portfolio website">বাংলা ও ইংরেজিতে তৈরি পোর্টফোলিও</p>
+                        <a href="https://github.com/2zakir2/personal-website" target="_blank" rel="noopener" class="project-btn" data-bn="গিটহাব →" data-en="GitHub →">গিটহাব →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card reveal-child">
+                <div class="project-img-wrapper">
+                    <div class="project-img placeholder-img">অ্যানিমেশন জেনারেটর</div>
+                    <div class="project-overlay">
+                        <h3 data-bn="অ্যানিমেশন জেনারেটর" data-en="Animation Generator">অ্যানিমেশন জেনারেটর</h3>
+                        <p data-bn="পাইথন ব্যবহার করে অ্যানিমেটেড GIF তৈরি" data-en="Animated GIF creation with Python">পাইথন ব্যবহার করে অ্যানিমেটেড GIF তৈরি</p>
+                        <a href="make_demo_anim.py" target="_blank" class="project-btn" data-bn="কোড →" data-en="Code →">কোড →</a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container section-title">
-            <h2>যোগাযোগ করুন</h2>
-            <p class="underline"></p>
+    <!-- প্রশংসা -->
+    <section id="testimonials" class="testimonials reveal">
+        <div class="container section-header">
+            <h2 class="section-title" data-bn="অন্যদের কথা" data-en="Testimonials">অন্যদের কথা</h2>
+            <div class="section-line"></div>
         </div>
-        <div class="container contact-content">
-            <div class="contact-info">
-                <p><strong>ইমেইল:</strong> আপনার-ইমেইল@উদাহরণ.com</p>
-                <p><strong>গিটহাব:</strong> <a href="https://github.com/2zakir2" target="_blank">github.com/2zakir2</a></p>
-                <p><strong>লোকেশন:</strong> বাংলাদেশ</p>
+        <div class="container testimonials-grid">
+            <div class="testimonial-card reveal-child">
+                <div class="testimonial-content">
+                    <p data-bn="জাকিরের ওয়েবসাইটটি খুব সুন্দর এবং ব্যবহারকারী-বান্ধব। কাজ করার অভিজ্ঞতা খুব ভালো ছিল।"
+                       data-en="Jakir's website is clean, beautiful, and very user-friendly. Great experience working on it.">জাকিরের ওয়েবসাইটটি খুব সুন্দর এবং ব্যবহারকারী-বান্ধব। কাজ করার অভিজ্ঞতা খুব ভালো ছিল।</p>
+                    <div class="testimonial-rating">★★★★★</div>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-img">আ</div>
+                    <div class="author-info">
+                        <h4>আহমেদ রহিম</h4>
+                        <span data-bn="ক্লায়েন্ট" data-en="Client">ক্লায়েন্ট</span>
+                    </div>
+                </div>
             </div>
-            <form class="contact-form" id="contactForm">
-                <div class="form-group">
-                    <label for="name">আপনার নাম</label>
-                    <input type="text" id="name" name="name" placeholder="নাম লিখুন" required>
+            <div class="testimonial-card reveal-child">
+                <div class="testimonial-content">
+                    <p data-bn="চমৎকার ডিজাইন এবং কোডের গুণগত মান। অবশ্যই সুপারিশ করছি।"
+                       data-en="Excellent design and code quality. Highly recommended!">চমৎকার ডিজাইন এবং কোডের গুণগত মান। অবশ্যই সুপারিশ করছি।</p>
+                    <div class="testimonial-rating">★★★★☆</div>
                 </div>
-                <div class="form-group">
-                    <label for="email">ইমেইল ঠিকানা</label>
-                    <input type="email" id="email" name="email" placeholder="ইমেইল লিখুন" required>
+                <div class="testimonial-author">
+                    <div class="author-img">সু</div>
+                    <div class="author-info">
+                        <h4>সুমনদীপ দাস</h4>
+                        <span data-bn="ডেভেলপার" data-en="Developer">ডেভেলপার</span>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="message">বার্তা</label>
-                    <textarea id="message" name="message" rows="5" placeholder="আপনার বার্তা লিখুন" required></textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq reveal">
+        <div class="container section-header">
+            <h2 class="section-title" data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Frequently Asked Questions">সাধারণ প্রশ্ন (FAQ)</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="container faq-container reveal-child">
+            <div class="faq-item">
+                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                    <h3 data-bn="এই ওয়েবসাইটটি কীভাবে চালু করব?" data-en="How do I run this website?">এই ওয়েবসাইটটি কীভাবে চালু করব?</h3>
+                    <span class="faq-toggle">+</span>
                 </div>
-                <button type="submit" class="btn btn-primary">পাঠান</button>
+                <div class="faq-answer"><p><span data-bn="শুধু" data-en="Simply open">শুধু</span> <code>index.html</code> <span data-bn="ফাইলটি ব্রাউজারে খুলুন, অথবা পাইথন সার্ভার চালু করুন:" data-en="in your browser, or start a Python server:">ফাইলটি ব্রাউজারে খুলুন, অথবা পাইথন সার্ভার চালু করুন:</span> <code>python -m http.server 8000</code></p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                    <h3 data-bn="ডার্ক মোড কীভাবে চালু করব?" data-en="How do I enable dark mode?">ডার্ক মোড কীভাবে চালু করব?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer"><p data-bn="ন্যাভিগেশন বারের ডান পাশে 🌙/☀️ বাটনে ক্লিক করুন, অথবা Ctrl + D চাপুন। পছন্দটি ব্রাউজারে সংরক্ষিত থাকবে।"
+                       data-en="Click the 🌙/☀️ button on the right of the navbar, or press Ctrl + D. Your preference is saved in the browser.">ন্যাভিগেশন বারের ডান পাশে 🌙/☀️ বাটনে ক্লিক করুন, অথবা Ctrl + D চাপুন। পছন্দটি ব্রাউজারে সংরক্ষিত থাকবে।</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                    <h3 data-bn="গিটহাবে কোড আপলোড করব কীভাবে?" data-en="How do I upload the code to GitHub?">গিটহাবে কোড আপলোড করব কীভাবে?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer"><p><code>git init</code> → <code>git add .</code> → <code>git commit -m "First commit"</code> → <code>git push -u origin main</code></p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- নিউজলেটার -->
+    <section class="newsletter reveal">
+        <div class="container newsletter-card reveal-child">
+            <div class="newsletter-content">
+                <h2 data-bn="নিউজলেটারে জয়েন করুন" data-en="Join the Newsletter">নিউজলেটারে জয়েন করুন</h2>
+                <p data-bn="নতুন প্রজেক্ট এবং আপডেট পেতে সাবস্ক্রাইব করুন (লোকাল ডেমো)"
+                   data-en="Subscribe for new projects and updates (local demo)">নতুন প্রজেক্ট এবং আপডেট পেতে সাবস্ক্রাইব করুন (লোকাল ডেমো)</p>
+            </div>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" id="newsletterEmail" data-bn="আপনার ইমেইল ঠিকানা" data-en="Your email address" placeholder="আপনার ইমেইল ঠিকানা" aria-label="ইমেইল ঠিকানা" required>
+                <button type="submit" class="btn" data-bn="সাবস্ক্রাইব করুন" data-en="Subscribe">সাবস্ক্রাইব করুন</button>
             </form>
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- যোগাযোগ -->
+    <section id="contact" class="contact reveal">
+        <div class="container section-header">
+            <h2 class="section-title" data-bn="যোগাযোগ করুন" data-en="Contact Me">যোগাযোগ করুন</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="container contact-grid reveal-child">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <div>
+                        <h4 data-bn="ইমেইল" data-en="Email">ইমেইল</h4>
+                        <p>zakir@example.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🐙</span>
+                    <div>
+                        <h4 data-bn="গিটহাব" data-en="GitHub">গিটহাব</h4>
+                        <p><a href="https://github.com/2zakir2" target="_blank" rel="noopener">github.com/2zakir2</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <div>
+                        <h4 data-bn="লোকেশন" data-en="Location">লোকেশন</h4>
+                        <p data-bn="বাংলাদেশ" data-en="Bangladesh">বাংলাদেশ</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🤲</span>
+                    <div>
+                        <h4 data-bn="অভিবাদন" data-en="Greeting">অভিবাদন</h4>
+                        <p>আস-সালামু আলাইকুম ও রহমাতুল্লাহি ও বরকাতুহু</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="contactName" data-bn="আপনার নাম" data-en="Your name">আপনার নাম</label>
+                    <input type="text" id="contactName" name="name" data-bn="নাম লিখুন" data-en="Enter your name" placeholder="নাম লিখুন" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail" data-bn="ইমেইল ঠিকানা" data-en="Email address">ইমেইল ঠিকানা</label>
+                    <input type="email" id="contactEmail" name="email" data-bn="ইমেইল লিখুন" data-en="Enter your email" placeholder="ইমেইল লিখুন" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage" data-bn="বার্তা" data-en="Message">বার্তা</label>
+                    <textarea id="contactMessage" name="message" rows="5" data-bn="আপনার বার্তা লিখুন" data-en="Write your message" placeholder="আপনার বার্তা লিখুন" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" data-bn="পাঠান" data-en="Send">পাঠান</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- উপরে যান -->
+    <button id="backToTop" class="back-to-top" title="উপরে যান" aria-label="উপরে যান">↑</button>
+
+    <!-- ফুটার -->
     <footer>
-        <div class="container">
-            <p>&copy; 2026 আমার ওয়েবসाइट। সব अधिकार সংরক্ষিত।</p>
-            <p>গিটহাব: <a href="https://github.com/2zakir2" target="_blank">2zakir2</a></p>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">জাকির ওয়েবসাইট</div>
+                <p data-bn="বাংলা ও ইংরেজিতে তৈরি আধুনিক ব্যক্তিগত পোর্টফোলিও"
+                   data-en="A modern personal portfolio in Bengali and English">বাংলা ও ইংরেজিতে তৈরি আধুনিক ব্যক্তিগত পোর্টফোলিও</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home" data-bn="হোম" data-en="Home">হোম</a>
+                <a href="#about" data-bn="সম্পর্কে" data-en="About">সম্পর্কে</a>
+                <a href="#projects" data-bn="প্রজেক্ট" data-en="Projects">প্রজেক্ট</a>
+                <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+            </div>
+            <div class="footer-copy">
+                <p data-bn="© 2026 জাকির। সব অধিকার সংরক্ষিত।" data-en="© 2026 Jakir. All rights reserved.">© 2026 জাকির। সব অধিকার সংরক্ষিত।</p>
+                <p class="footer-greeting">আস-সালামু আলাইকুম ও রহমাতুল্লাহি ও বরকাতুহু</p>
+            </div>
         </div>
     </footer>
 

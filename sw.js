@@ -1,5 +1,5 @@
 /* জাকির | পোর্টফোলিও সার্ভিস ওয়ার্কার — অফলাইন ক্যাশে (সম্পূর্ণ ফ্রি) */
-const CACHE = 'jakir-portfolio-v1';
+const CACHE = 'jakir-portfolio-v2';
 const CORE = [
     './', './index.html', './about.html', './skills.html', './projects.html',
     './testimonials.html', './faq.html', './contact.html',

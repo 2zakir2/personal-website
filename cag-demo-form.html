@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAG Junior Auditor — ডেমো আবেদন ফর্ম (অফলাইন)</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#e1e1e1;color:#000;font-family:Verdana,Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;padding:20px 0}
+  .wrap{width:840px;max-width:calc(100% - 24px);margin:0 auto;padding:0}
+
+  /* CAG header */
+  header{position:relative;background:#fff;border-top:5px solid #00803E;min-height:110px;padding:8px 10px;text-align:center;color:#008000}
+  header::before{content:"CAG";position:absolute;left:14px;top:18px;width:64px;height:64px;line-height:64px;border:3px solid #00803E;border-radius:50%;color:#00803E;font:700 17px Verdana,Arial}
+  header::after{content:"Teletalk";position:absolute;right:14px;top:26px;width:92px;height:40px;line-height:40px;border:2px solid #00803E;border-radius:4px;color:#00803E;font:700 13px Verdana,Arial}
+  header h2{margin:2px 0 0;font-size:12px;color:green}
+  header h1{margin:0 0 0 5px;font-size:20px;line-height:28px;color:green}
+  header h5{margin:2px 0 8px;line-height:10px;color:green}
+  header h5 a{font-size:13px;color:green;text-decoration:none}
+
+  /* Green navbar (demo notice lives here) */
+  .demo-banner{background:#328A4E;color:#fff;padding:6px 12px;font:12px Verdana,Arial,Helvetica,sans-serif;letter-spacing:0}
+  .demo-banner b{color:#fff}
+
+  /* Form sheet */
+  form{background:#fff;border:0;border-radius:0;padding:20px;margin:18px 0 0;font-family:Verdana,Arial,Helvetica,sans-serif;font-size:12px}
+  fieldset{border:1px solid #000;border-radius:0;margin:0 0 12px;padding:6px 10px 10px}
+  legend{background:rgba(50,138,78,.6);color:#fff;padding:4px 10px;margin:0;font-size:12px;font-weight:500}
+  .grid{display:block}
+  .field{display:flex;align-items:flex-start;margin-bottom:5px}
+  .field > label{flex:0 0 33.333%;width:33.333%;text-align:right;padding:7px 10px 0 0;font-size:12px;font-weight:700;color:#000}
+  .field > input,.field > select,.field > textarea{flex:0 1 auto;width:362px;max-width:calc(66.667% - 10px);margin:0 0 5px 10px;padding:10px 5px 10px 10px;border:1px solid #28a745;border-radius:0;background:#fff;color:#495057;font:12px Arial,Helvetica,Verdana,sans-serif}
+  .field > select{padding:5px 16px 5px 10px}
+  .field > textarea{min-height:56px;resize:vertical}
+  .field > input:focus,.field > select:focus,.field > textarea:focus{outline:2px solid #9ccbe6;border-color:#28a745}
+  .field.full > label.check,.field > label.check{flex:1 1 auto;width:auto;text-align:left;padding:6px 0 0 10px;font-weight:400}
+  .check input{width:auto;margin:0 6px 0 0;vertical-align:middle}
+  .required{color:#c00}
+  .bangla_font{font-family:"Noto Sans Bengali","SolaimanLipi",Arial,sans-serif}
+  .hint{font-size:11px;color:#666}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{border:0;border-radius:0;padding:7px 14px;font:12px Verdana,Arial,Helvetica,sans-serif;cursor:pointer}
+  .btn-main{background:#328A4E;color:#fff}
+  .btn-alt{background:#e1e1e1;color:#000;border:1px solid #999!important}
+  .btn-print{background:#00803E;color:#fff}
+  #output{display:none;margin-top:14px;background:#fff;border:1px solid #28a745;color:#16324a;padding:12px;white-space:pre-wrap;font:12px/1.6 Consolas,monospace;max-height:420px;overflow:auto}
+  .captcha-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px dashed #28a745;padding:8px 10px}
+  .captcha-box .field{margin:0}
+  .captcha-box .field > label{flex:0 0 auto;width:auto;text-align:left;padding:0}
+  .captcha-box .field > input{width:220px;max-width:100%;margin:0}
+  .captcha-code{font:700 20px Consolas,monospace;letter-spacing:3px;color:#00803E;text-decoration:line-through}
+  @media(max-width:900px){.field{display:block}.field > label{width:auto;text-align:left;padding:0 0 3px}.field > input,.field > select,.field > textarea{width:100%;max-width:100%;margin:0 0 5px}header::before,header::after{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h2>Office of the</h2>
+    <h1>Comptroller and Auditor General of Bangladesh</h1>
+    <h5><a href="#">www.cag.org.bd</a></h5>
+  </header>
+
+  <div class="demo-banner">Home (current) &nbsp;|&nbsp; Download Applicant's Copy &nbsp;|&nbsp; <b>⚠️ অফলাইন ডেমো ফর্ম — কোথাও জমা দেওয়া হয় না</b></div>
+
+  <form id="demoForm" novalidate>
+    <fieldset>
+      <legend>১. Basic Information</legend>
+      <div class="grid">
+        <div class="field"><label>Applicant's Name</label><input id="name" name="name" required></div>
+        <div class="field"><label>আবেদনকারীর নাম (বাংলায়)</label><input id="name_bn" name="name_bn" required></div>
+        <div class="field"><label>Father's Name</label><input id="father" name="father" required></div>
+        <div class="field"><label>পিতার নাম (বাংলায়)</label><input id="father_bn" name="father_bn" required></div>
+        <div class="field"><label>Mother's Name</label><input id="mother" name="mother" required></div>
+        <div class="field"><label>মাতার নাম (বাংলায়)</label><input id="mother_bn" name="mother_bn" required></div>
+        <div class="field"><label>Date of Birth</label><input id="dob" name="dob" type="date" required></div>
+        <div class="field"><label>Nationality</label><select id="nationality" name="nationality" required></select></div>
+        <div class="field"><label>Religion</label><select id="religion" name="religion" required></select></div>
+        <div class="field"><label>Gender</label><select id="gender" name="gender" required></select></div>
+
+        <div class="field"><label>National ID</label><select id="nid" name="nid" required></select></div>
+        <div class="field" id="wrap-nid_no"><label>NID Number</label><input id="nid_no" name="nid_no" inputmode="numeric"></div>
+        <div class="field"><label>Birth Registration</label><select id="breg" name="breg" required></select></div>
+        <div class="field" id="wrap-breg_no"><label>Birth Registration No.</label><input id="breg_no" name="breg_no" inputmode="numeric"></div>
+        <div class="field"><label>Passport ID (Optional)</label><select id="passport" name="passport"></select></div>
+        <div class="field" id="wrap-passport_no"><label>Passport No.</label><input id="passport_no" name="passport_no"></div>
+
+        <div class="field"><label>Marital Status</label><select id="marital_status" name="marital_status" required></select></div>
+        <div class="field" id="wrap-spouse_name"><label>Spouse's Name</label><input id="spouse_name" name="spouse_name"></div>
+        <div class="field"><label>Mobile</label><input id="mobile" name="mobile" type="tel" required></div>
+        <div class="field"><label>Confirm Mobile</label><input id="confirm_mobile" name="confirm_mobile" type="tel" required></div>
+        <div class="field"><label>Email</label><input id="email" name="email" type="email" required></div>
+        <div class="field"><label>Quota</label><select id="quota" name="quota" required></select></div>
+        <div class="field" id="wrap-quota_details"><label>Quota Details</label><input id="quota_details" name="quota_details"></div>
+        <div class="field"><label>Departmental Status</label><select id="dep_status" name="dep_status" required></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>২. Present Address (বর্তমান ঠিকানা)</legend>
+      <div class="grid">
+        <div class="field"><label>Care Of</label><input id="present_careof" name="present_careof" required></div>
+        <div class="field full"><label>Village / Road / House / Flat</label><textarea id="present_village" name="present_village" required></textarea></div>
+        <div class="field"><label>District</label><select id="present_district" name="present_district" required></select></div>
+        <div class="field"><label>Upazila / P.S.</label><select id="present_upazila" name="present_upazila" required></select></div>
+        <div class="field"><label>Post Office</label><input id="present_post" name="present_post" required></div>
+        <div class="field"><label>Post Code</label><input id="present_postcode" name="present_postcode" inputmode="numeric" required></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>৩. Permanent Address (স্থায়ী ঠিকানা)</legend>
+      <div class="grid">
+        <div class="field full"><label class="check"><input type="checkbox" id="same_as_present" name="same_as_present" value="1"> বর্তমান ঠিকানার সাথে একই</label></div>
+        <div class="field"><label>Care Of</label><input id="permanent_careof" name="permanent_careof" required></div>
+        <div class="field full"><label>Village / Road / House / Flat</label><textarea id="permanent_village" name="permanent_village" required></textarea></div>
+        <div class="field"><label>District</label><select id="permanent_district" name="permanent_district" required></select></div>
+        <div class="field"><label>Upazila / P.S.</label><select id="permanent_upazila" name="permanent_upazila" required></select></div>
+        <div class="field"><label>Post Office</label><input id="permanent_post" name="permanent_post" required></div>
+        <div class="field"><label>Post Code</label><input id="permanent_postcode" name="permanent_postcode" inputmode="numeric" required></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>৪. SSC / Equivalent Level</legend>
+      <div class="grid">
+        <div class="field"><label>Examination</label><select id="ssc_exam" name="ssc_exam" required></select></div>
+        <div class="field"><label>Roll No</label><input id="ssc_roll" name="ssc_roll" inputmode="numeric" required></div>
+        <div class="field"><label>Group / Subject</label><select id="ssc_group" name="ssc_group" required></select></div>
+        <div class="field"><label>Board</label><select id="ssc_board" name="ssc_board" required></select></div>
+        <div class="field"><label>Result Type</label><select id="ssc_result_type" name="ssc_result_type" required></select></div>
+        <div class="field" id="wrap-ssc_result"><label>Result (GPA)</label><input id="ssc_result" name="ssc_result" inputmode="decimal"></div>
+        <div class="field"><label>Passing Year</label><select id="ssc_year" name="ssc_year" required></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>৫. HSC / Equivalent Level</legend>
+      <div class="grid">
+        <div class="field"><label>Examination</label><select id="hsc_exam" name="hsc_exam" required></select></div>
+        <div class="field"><label>Roll No</label><input id="hsc_roll" name="hsc_roll" inputmode="numeric" required></div>
+        <div class="field"><label>Group / Subject</label><select id="hsc_group" name="hsc_group" required></select></div>
+        <div class="field"><label>Board</label><select id="hsc_board" name="hsc_board" required></select></div>
+        <div class="field"><label>Result Type</label><select id="hsc_result_type" name="hsc_result_type" required></select></div>
+        <div class="field" id="wrap-hsc_result"><label>Result (GPA)</label><input id="hsc_result" name="hsc_result" inputmode="decimal"></div>
+        <div class="field"><label>Passing Year</label><select id="hsc_year" name="hsc_year" required></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset id="sec-gra">
+      <legend>৬. Graduation / Equivalent Level</legend>
+      <div class="grid">
+        <div class="field full"><label class="check"><input type="checkbox" id="if_applicable_gra" name="if_applicable_gra" value="1"> If Applicable</label></div>
+        <div class="field"><label>Examination</label><select id="gra_exam" name="gra_exam"></select></div>
+        <div class="field"><label>Institute</label><select id="gra_institute" name="gra_institute"></select></div>
+        <div class="field"><label>Subject</label><select id="gra_subject" name="gra_subject"></select></div>
+        <div class="field"><label>Passing Year</label><select id="gra_year" name="gra_year"></select></div>
+        <div class="field"><label>Result Type</label><select id="gra_result_type" name="gra_result_type"></select></div>
+        <div class="field" id="wrap-gra_result"><label>Result (CGPA)</label><input id="gra_result" name="gra_result" inputmode="decimal"></div>
+        <div class="field"><label>Course Duration</label><select id="gra_duration" name="gra_duration"></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset id="sec-mas">
+      <legend>৭. Masters / Equivalent Level</legend>
+      <div class="grid">
+        <div class="field full"><label class="check"><input type="checkbox" id="if_applicable_mas" name="if_applicable_mas" value="1"> If Applicable</label></div>
+        <div class="field"><label>Examination</label><select id="mas_exam" name="mas_exam"></select></div>
+        <div class="field"><label>Institute</label><select id="mas_institute" name="mas_institute"></select></div>
+        <div class="field"><label>Subject</label><select id="mas_subject" name="mas_subject"></select></div>
+        <div class="field"><label>Passing Year</label><select id="mas_year" name="mas_year"></select></div>
+        <div class="field"><label>Result Type</label><select id="mas_result_type" name="mas_result_type"></select></div>
+        <div class="field" id="wrap-mas_result"><label>Result (CGPA)</label><input id="mas_result" name="mas_result" inputmode="decimal"></div>
+        <div class="field"><label>Course Duration</label><select id="mas_duration" name="mas_duration"></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>৮. Other Qualifications / Experiences</legend>
+      <div class="grid">
+        <div class="field full"><label>বাংলা ও ইংরেজিতে ২০ শব্দ/মিনিট টাইপিং গতি আছে?</label><select id="other_exp" name="other_exp"></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>৯. Verification Code</legend>
+      <div class="captcha-box">
+        <span class="captcha-code">DEMO</span>
+        <div class="field" style="min-width:220px"><label>Enter the Verification Code</label><input id="captcha" name="captcha" placeholder="অফলাইন ডেমো—দরকার নেই"></div>
+        <span class="hint">এটি আসল captcha নয়; অফলাইন ডেমোতে বাদ দেওয়া হয়েছে।</span>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>১০. Declaration</legend>
+      <div class="grid">
+        <div class="field full"><label class="check"><input type="checkbox" id="agree" name="agree"> আমি ঘোষণা করছি যে প্রদত্ত তথ্য সত্য (শুধু ডেমো)।</label></div>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="btn-main" id="checkBtn">ফর্ম চেক করুন (জমা নয়)</button>
+      <button type="button" class="btn-alt" id="demoBtn">আবার ডেমো তথ্য বসান</button>
+      <button type="button" class="btn-alt" id="clearBtn">সব ফাঁকা করুন</button>
+      <button type="button" class="btn-print" id="printBtn">প্রিন্ট করুন</button>
+    </div>
+    <pre id="output"></pre>
+  </form>
+</div>
+
+<script>
+const OPT = {
+  yesno:['Select','Yes','No'],
+  nationality:['Select','Bangladeshi'],
+  religion:['Select','Islam','Hinduism','Buddhism','Christianity','Other'],
+  gender:['Select','Male','Female','Third Gender'],
+  marital:['Select','Single','Married','Other'],
+  quota:['Select','Child of Freedom Fighter','Child of Martyred Freedom Fighter','Child of War Heroine (Birangana)','Physically Challenged','Ethnic Minority','Third Gender','Not Applicable'],
+  dep:['Select','Govt. Employee','Semi Govt. Employee','Autonomous','Departmental Candidate','Not Applicable'],
+  districts:['Select','Bagerhat','Bandarban','Barguna','Barishal','Bhola','Bogura','Brahmanbaria','Chandpur','Chapai Nawabganj','Chattogram','Chuadanga',"Cox`s Bazar",'Cumilla','Dhaka','Dinajpur','Faridpur','Feni','Gaibandha','Gazipur','Gopalganj','Habiganj','Jamalpur','Jashore','Jhalakathi','Jhenaidah','Joypurhat','Khagrachhari','Khulna','Kishoreganj','Kurigram','Kushtia','Lakshmipur','Lalmonirhat','Madaripur','Magura','Manikganj','Meherpur','Moulvibazar','Munshiganj','Mymensingh','Naogaon','Narail','Narayanganj','Narsingdi','Natore','Netrokona','Nilphamari','Noakhali','Pabna','Panchagarh','Patuakhali','Pirojpur','Rajbari','Rajshahi','Rangamati','Rangpur','Satkhira','Shariatpur','Sherpur','Sirajganj','Sunamganj','Sylhet','Tangail','Thakurgaon'],
+  upazilaDhaka:['Select','Adabor','Airport','Badda','Banani','Bangshal','Bhashantek','Cantonment','Chackbazar','Dakshin Khan','Darus-Salam','Demra','Dhamrai','Dhanmondi','Dohar','Gandaria','Gulshan','Hatirjheel','Hazaribhag','Jattrabari','Kadamtoli','Kafrul','Kalabagan','Kamrangir Char','Keraniganj Model','Khilgaon','Khilkhet','Kotwali','Lalbag','Mirpur Model','Mohammadpur','Motijheel','Mugda','Nawabganj','New Market','Pallabi','Paltan Model','Ramna Model','Rampura','Rupnagar','Sabujbhag','Savar','Shah Ali','Shahbag','Shahjahanpur','Sher e Bangla Nagar','Shyampur','South Keraniganj','Sutrapur','Tejgaon','Tejgaon Industrial','Turag','Uttar Khan','Uttara East','Uttara West','Vatara','Wari'],
+  sscExam:['Select','S.S.C','Dakhil','S.S.C Vocational','O Level/Cambridge','S.S.C Equivalent','Dakhil Vocational'],
+  hscExam:['Select','H.S.C','Alim','Business Management','Diploma-in-Engineering','A Level/Sr. Cambridge','H.S.C Equivalent','Diploma in Medical Technology','H.S.C Vocational','H.S.C (BM)','Diploma in Pharmacy'],
+  groups:['Select','Business Studies','General','Humanities','Science','Other'],
+  sscBoard:['Select','Barishal','Chattogram','Cumilla','Dhaka','Dinajpur','Jashore','Madrasah','Mymensingh','Rajshahi','Sylhet','Open University','Edexcel International','Cambridge International - IGCE','Pharmacy Council of Bangladesh','The State Medical Faculty of Bangladesh','Bangladesh Technical Education Board (BTEB)','Other'],
+  hscBoard:['Select','DIBS (Dhaka)','Barishal','Chattogram','Cumilla','Dhaka','Dinajpur','Jashore','Madrasah','Mymensingh','Rajshahi','Sylhet','Open University','Edexcel International','Cambridge International - IGCE','Pharmacy Council of Bangladesh','The State Medical Faculty of Bangladesh','Bangladesh Technical Education Board (BTEB)','Other'],
+  sscResult:['Select','1st Division','2nd Division','3rd Division','GPA(out of 4)','GPA(out of 5)'],
+  hscResult:['Select','1st Division','2nd Division','3rd Division','GPA(out of 4)','GPA(out of 5)','Passed'],
+  years:['Select','2004','2005','2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'],
+  graExam:['Select','B.Sc Engineering','B.Sc in Agricultural Science','M.B.B.S./B.D.S','Honors','Pass Course','Fazil','B.B.A','Graduation Equivalent'],
+  graResult:['Select','1st Class','2nd Class','CGPA(out of 4)','CGPA(out of 5)','Passed'],
+  masResult:['Select','1st Class','2nd Class','3rd Class','CGPA(out of 4)','CGPA(out of 5)'],
+  graDur:['Select','03 Years','04 Years','05 Years'],
+  masDur:['Select','01 Year','1.5 Years','2.5 Years','02 Years','3+ Years','03 Years'],
+  masExam:['Select','M.A','M.S.S','M.Sc','M.Com','M.B.A','L.L.M','Kamil','Masters Equivalent'],
+  institutes:['Select','Ad-din Womens Medical College, Dhaka','Ahsanullah University of Science and Technology','American International University Bangladesh','Bangladesh Agricultural University,Mymensingh','Bangladesh Open University','Bangladesh University of Engineering & Technology','Bangladesh University of Professionals','BRAC University','Daffodil International University','Dhaka International University','Dhaka Medical College','Dhaka University','Dhaka University of Engineering & Technology','East West University','Gono Bishwabidyalay, Savar, Dhaka','Green University of Bangladesh','Hajee Mohammad Danesh Science & Technology University','Independent University, Bangladesh','Islamic University','Jagannath University','Jahangirnagar University','Khulna University','Khulna University of Engineering and Technology','National University','North South University','Presidency University','Rajshahi University','Rajshahi University of Engineering & Technology','Shahjalal University of Science & Technology','Southeast University','University of Chittagong','University of Dhaka','University of Rajshahi','Other'],
+  graSubjects:['Select','Accounting','Agriculture','Anthropology','Applied Chemistry','Applied Mathematics','Applied Physics','Bangla','Banking','Business Administration','Chemistry','Computer Science','Computer Science & Engineering','Economics','Education','English','Finance','Geography','History','Information Technology','Islamic Studies','Law/Jurisprudence','Management','Marketing','Mass Comm. & Journalism','Mathematics','Microbiology','Philosophy','Physics','Political Science','Psychology','Public Administration','Sociology','Statistics','Zoology','Other'],
+  masSubjects:['Select','Accounting','Accounting and Information Systems','Agriculture','Bangla','Business Administration','Computer Science','Economics','Education','English','Finance','Geography','History','Information Technology','Islamic Studies','Law/Jurisprudence','Management','Marketing','Mass Comm. & Journalism','Mathematics','Microbiology','Philosophy','Physics','Political Science','Psychology','Public Administration','Sociology','Statistics','Zoology','Other'],
+  otherExp:['Select','Yes']
+};
+
+function fill(id, arr, selected){
+  const e = document.getElementById(id);
+  if(!e) return;
+  e.innerHTML = '';
+  arr.forEach(t => {
+    const o = document.createElement('option');
+    o.value = (t === 'Select' ? '' : t);
+    o.textContent = t;
+    if(t === selected) o.selected = true;
+    e.appendChild(o);
+  });
+}
+
+function showWrap(id, visible){
+  const w = document.getElementById('wrap-' + id);
+  if(w) w.style.display = visible ? '' : 'none';
+}
+
+function sync(){
+  const v = id => document.getElementById(id)?.value || '';
+
+  showWrap('nid_no', v('nid') === 'Yes');
+  showWrap('breg_no', v('breg') === 'Yes');
+  showWrap('passport_no', v('passport') === 'Yes');
+  showWrap('spouse_name', ['Married','Other'].includes(v('marital_status')));
+  showWrap('quota_details', v('quota') && v('quota') !== 'Not Applicable');
+
+  ['ssc','hsc','gra','mas'].forEach(p => {
+    const rt = v(p + '_result_type');
+    showWrap(p + '_result', /GPA|CGPA/i.test(rt));
+  });
+
+  ['gra','mas'].forEach(p => {
+    const on = document.getElementById('if_applicable_' + p)?.checked;
+    const sec = document.getElementById('sec-' + p);
+    if(sec) sec.querySelectorAll('input,select,textarea').forEach(el => {
+      if(el.type !== 'checkbox') el.disabled = !on;
+    });
+  });
+
+  const same = document.getElementById('same_as_present')?.checked;
+  if(same){
+    ['careof','village','district','upazila','post','postcode'].forEach(k => {
+      const a = document.getElementById('present_' + k);
+      const b = document.getElementById('permanent_' + k);
+      if(a && b) b.value = a.value;
+    });
+  }
+  ['careof','village','district','upazila','post','postcode'].forEach(k => {
+    const b = document.getElementById('permanent_' + k);
+    if(b) b.disabled = !!same;
+  });
+}
+
+function wire(){
+  document.querySelectorAll('#demoForm [required]').forEach(e => {
+    const lab = e.closest('.field')?.querySelector('label');
+    if(lab && !lab.querySelector('.required')) lab.insertAdjacentHTML('beforeend', '<span class="required"> *</span>');
+  });
+  ['nid','breg','passport','marital_status','quota','ssc_result_type','hsc_result_type','gra_result_type','mas_result_type','if_applicable_gra','if_applicable_mas','same_as_present'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', sync);
+  });
+  ['present_district','permanent_district'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', () => {
+      fill(id.replace('district','upazila'), OPT.upazilaDhaka, 'Select');
+      sync();
+    });
+  });
+  document.getElementById('demoForm')?.addEventListener('submit', e => e.preventDefault());
+}
+
+function applyDemo(){
+  fill('nationality',OPT.nationality,'Bangladeshi');
+  fill('religion',OPT.religion,'Islam');
+  fill('gender',OPT.gender,'Male');
+  fill('nid',OPT.yesno,'No');
+  fill('breg',OPT.yesno,'No');
+  fill('passport',OPT.yesno,'No');
+  fill('marital_status',OPT.marital,'Single');
+  fill('quota',OPT.quota,'Not Applicable');
+  fill('dep_status',OPT.dep,'Not Applicable');
+
+  fill('present_district',OPT.districts,'Dhaka');
+  fill('present_upazila',OPT.upazilaDhaka,'Adabor');
+  fill('permanent_district',OPT.districts,'Dhaka');
+  fill('permanent_upazila',OPT.upazilaDhaka,'Adabor');
+
+  fill('ssc_exam',OPT.sscExam,'S.S.C'); fill('ssc_group',OPT.groups,'Science');
+  fill('ssc_board',OPT.sscBoard,'Dhaka'); fill('ssc_result_type',OPT.sscResult,'GPA(out of 5)'); fill('ssc_year',OPT.years,'2018');
+  fill('hsc_exam',OPT.hscExam,'H.S.C'); fill('hsc_group',OPT.groups,'Science');
+  fill('hsc_board',OPT.hscBoard,'Dhaka'); fill('hsc_result_type',OPT.hscResult,'GPA(out of 5)'); fill('hsc_year',OPT.years,'2020');
+
+  fill('gra_exam',OPT.graExam,'Honors'); fill('gra_institute',OPT.institutes,'Dhaka University');
+  fill('gra_subject',OPT.graSubjects,'Accounting'); fill('gra_year',OPT.years,'2024');
+  fill('gra_result_type',OPT.graResult,'CGPA(out of 4)'); fill('gra_duration',OPT.graDur,'04 Years');
+  fill('mas_exam',OPT.masExam,'M.A'); fill('mas_institute',OPT.institutes,'Dhaka University');
+  fill('mas_subject',OPT.masSubjects,'Accounting'); fill('mas_year',OPT.years,'2025');
+  fill('mas_result_type',OPT.masResult,'CGPA(out of 4)'); fill('mas_duration',OPT.masDur,'02 Years');
+  fill('other_exp',OPT.otherExp,'Yes');
+
+  const vals = {
+    name:'DEMO CANDIDATE', name_bn:'ডেমো আবেদনকারী',
+    father:'DEMO FATHER', father_bn:'ডেমো পিতা',
+    mother:'DEMO MOTHER', mother_bn:'ডেমো মাতা',
+    dob:'2000-01-01', mobile:'01700000000', confirm_mobile:'01700000000',
+    email:'demo.candidate@example.com',
+    present_careof:'DEMO CAREOF', present_village:'DEMO VILLAGE, ROAD 1, HOUSE 2',
+    present_post:'DEMO POST', present_postcode:'1200',
+    ssc_roll:'123456', ssc_result:'4.50', hsc_roll:'654321', hsc_result:'4.00',
+    gra_result:'3.50', mas_result:'3.50'
+  };
+  Object.entries(vals).forEach(([id,v]) => { const e = document.getElementById(id); if(e) e.value = v; });
+  ['same_as_present','if_applicable_gra','if_applicable_mas','agree'].forEach(id => {
+    const e = document.getElementById(id); if(e) e.checked = true;
+  });
+  sync();
+}
+
+function clearForm(){
+  document.querySelectorAll('#demoForm input,#demoForm select,#demoForm textarea').forEach(e => {
+    if(e.type === 'checkbox') e.checked = false;
+    else if(e.tagName === 'SELECT') e.selectedIndex = 0;
+    else e.value = '';
+  });
+  document.getElementById('output').style.display = 'none';
+  sync();
+}
+
+function checkForm(){
+  const missing = [];
+  document.querySelectorAll('#demoForm [required]').forEach(e => {
+    if(e.disabled) return;
+    const ok = e.type === 'checkbox' ? e.checked : String(e.value || '').trim() !== '';
+    if(!ok) missing.push(e.name || e.id);
+  });
+  const lines = ['=== ডেমো ফর্ম চেক (কোনো জমা দেওয়া হয়নি) ===', ''];
+  if(missing.length) lines.push('❌ ফাঁকা required ঘর: ' + missing.join(', '));
+  else lines.push('✅ সব required ঘর পূরণ আছে (captcha ছাড়া)।');
+  lines.push('', '--- প্রবিষ্ট তথ্য ---');
+  document.querySelectorAll('#demoForm input,#demoForm select,#demoForm textarea').forEach(e => {
+    if(['hidden','checkbox'].includes(e.type)) return;
+    const val = String(e.value || '').trim();
+    if(val) lines.push((e.name || e.id) + ' = ' + val);
+  });
+  const out = document.getElementById('output');
+  out.textContent = lines.join('\n');
+  out.style.display = 'block';
+  out.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  wire();
+  applyDemo();
+  document.getElementById('checkBtn').addEventListener('click', checkForm);
+  document.getElementById('demoBtn').addEventListener('click', applyDemo);
+  document.getElementById('clearBtn').addEventListener('click', clearForm);
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+});
+</script>
+</body>
+</html>

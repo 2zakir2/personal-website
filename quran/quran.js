@@ -59,7 +59,6 @@
         backToList: $('#backToListBtn'),
         readerTitle: $('#readerTitle'),
         readerMeta: $('#readerMeta'),
-        bismillah: $('#readerBismillah'),
         translation: $('#translationSelect'),
         ayahStatus: $('#ayahStatus'),
         ayahList: $('#ayahList'),
@@ -210,30 +209,46 @@
     /* -------------------- Surah loading & ayah rendering -------------------- */
 
     function ayahUrl(n, translation) {
-        return `${API}/surah/${n}/editions/quran-uthmani,en.transliteration,${translation},ar.alafasy`;
+        return `${API}/surah/${n}/editions/quran-uthmani,${translation},ar.alafasy`;
     }
 
-    function alignEditions(editions) {
+    /* সূরা ১ (আল-ফাতিহা) ও ৯ (তাওবা) ছাড়া বাকি সব সূরার ১ম আয়াতের আরবি ও
+       বাংলা ফোনেটিক টেক্সটের শুরুতে থাকা বিসমিল্লাহ সরিয়ে দেয় (ডুপ্লিকেট এড়াতে)। */
+    const BN_BISMILLAH = /^বিসমি\s+আল্লাহি\s+আর-রাহমানি\s+আর-রাহিীম\s*/;
+    function stripBismillah(arabic, bnPhonetic, surahNumber) {
+        if (surahNumber === 1 || surahNumber === 9) return { arabic, bnPhonetic };
+        const diac = /[\u064B-\u065F\u0670\u0640]/g;
+        const norm = (s) => s.replace(diac, '').replace(/[ٱأإآ]/g, 'ا');
+        const toks = (arabic || '').trim().split(/\s+/);
+        if (toks.length > 4 &&
+            norm(toks[0]) === 'بسم' && norm(toks[1]) === 'الله' &&
+            norm(toks[2]) === 'الرحمن' && norm(toks[3]) === 'الرحيم') {
+            arabic = toks.slice(4).join(' ').trim();
+        }
+        bnPhonetic = (bnPhonetic || '').replace(BN_BISMILLAH, '');
+        return { arabic, bnPhonetic };
+    }
+
+    function alignEditions(editions, surahNumber) {
         // API surah edition objects carry identifier on ed.edition.identifier
         const ident = (ed) => (ed.edition && ed.edition.identifier) || ed.identifier || '';
         const byName = {};
         editions.forEach(ed => { byName[ident(ed)] = ed.ayahs || []; });
         const arabic = byName['quran-uthmani'] || [];
-        const latin = byName['en.transliteration'] || [];
         const alafasy = byName['ar.alafasy'] || [];
         const bn = (editions.find(e => ident(e).startsWith('bn.')) || {}).ayahs || [];
         const lookup = (arr, n) => arr.find(a => a.numberInSurah === n) || null;
         return arabic.map(a => {
             const n = a.numberInSurah;
-            const lat = lookup(latin, n);
             const b = lookup(bn, n);
             const aud = lookup(alafasy, n);
+            const clean = stripBismillah(a.text || '', state.translit[String(a.number)] || '', surahNumber);
             return {
                 numberInSurah: n,
                 globalNumber: a.number,
                 juz: a.juz,
-                arabic: a.text || '',
-                latin: lat ? lat.text : '',
+                arabic: clean.arabic,
+                bnPhonetic: clean.bnPhonetic,
                 bn: b ? b.text : '',
                 audio: aud ? aud.audio : (state.translit[String(a.number)] ?
                     `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.number}.mp3` : '')
@@ -253,11 +268,10 @@
                 : escapeHtml(s.englishName) + ' · ' + escapeHtml(s.englishNameTranslation || '')}</small>`;
 
         els.readerMeta.textContent = `${msg('সূরা নম্বর', 'Surah')} ${s.number} · ${s.ayahs} ${msg('আয়াত', 'Ayahs')} · ${isEn() ? s.revelationType : (s.revelationType === 'Meccan' ? 'মাক্কি' : 'মাদানি')}`;
-        els.bismillah.hidden = (s.number === 1 || s.number === 9);
 
         const focus = state.focusAyah;
         els.ayahList.innerHTML = state.currentAyahs.map((a, i) => {
-            const ph = state.translit[String(a.globalNumber)] || '';
+            const ph = a.bnPhonetic || '';
             const isFocus = focus && a.globalNumber === focus;
             return `<article class="ayah-card${isFocus ? ' playing' : ''}" id="ayah-${a.numberInSurah}" data-global="${a.globalNumber}" data-idx="${i}">
                 <div class="ayah-head">
@@ -268,7 +282,6 @@
                 </div>
                 <p class="ayah-arabic" lang="ar" dir="rtl">${escapeHtml(a.arabic)}</p>
                 ${ph ? `<div class="ayah-block"><span class="ayah-label">${msg('বাংলা উচ্চারণ (আনুমানিক)', 'Bengali pronunciation (approximate)')}</span><p class="ayah-bn-phonetic">${escapeHtml(ph)}</p></div>` : ''}
-                ${a.latin ? `<div class="ayah-block"><span class="ayah-label">${msg('উচ্চারণ (ল্যাটিন)', 'Transliteration')}</span><p class="ayah-translit">${escapeHtml(a.latin)}</p></div>` : ''}
                 ${a.bn ? `<div class="ayah-block"><span class="ayah-label">${msg('বাংলা অর্থ', 'Bengali meaning')}</span><p class="ayah-translation">${escapeHtml(a.bn)}</p></div>` : ''}
             </article>`;
         }).join('');
@@ -289,7 +302,7 @@
         try {
             const { data, cached } = await getJson(ayahUrl(n, state.translation), `surah_${n}_${state.translation}`);
             if (!data || data.code !== 200 || !Array.isArray(data.data)) throw new Error('Bad API response');
-            state.currentAyahs = alignEditions(data.data);
+            state.currentAyahs = alignEditions(data.data, n);
             renderAyahs();
             if (cached) {
                 showStatus(els.ayahStatus, msg('অফলাইন ক্যাশ থেকে দেখানো হচ্ছে (অডিওর জন্য ইন্টারনেট প্রয়োজন)।', 'Showing offline cached text (audio needs internet).'), '');

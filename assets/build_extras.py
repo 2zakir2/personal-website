@@ -92,8 +92,8 @@ BLOG_POSTS = [
         "en_ex": "Uthmani Arabic, Bengali translation, phonetic pronunciation, and recitation audio — at zero cost.",
         "sections": [
             ("উৎস নির্বাচন", "Choosing the Source",
-             "`api.alquran.cloud` সম্পূর্ণ ফ্রি, CORS খোলা এবং কোনো API কী লাগে না। একই কলে `quran-uthmani`, `en.transliteration`, `bn.bengali` (মুহিউদ্দীন খান) ও `ar.alafasy` আয়াতভিত্তিক অডিও পাওয়া যায়।",
-             "`api.alquran.cloud` is free, CORS-enabled, and needs no key. One call returns `quran-uthmani`, `en.transliteration`, `bn.bengali` (Muhiuddin Khan), and `ar.alafasy` per-ayah audio."),
+             "`api.alquran.cloud` সম্পূর্ণ ফ্রি, CORS খোলা এবং কোনো API কী লাগে না। একই কলে `quran-uthmani`, `bn.bengali` (মুহিউদ্দীন খান) ও `ar.alafasy` আয়াতভিত্তিক অডিও পাওয়া যায়।",
+             "`api.alquran.cloud` is free, CORS-enabled, and needs no key. One call returns `quran-uthmani`, `bn.bengali` (Muhiuddin Khan), and `ar.alafasy` per-ayah audio."),
             ("বাংলা উচ্চারণ", "Bengali Pronunciation",
              "আরবি উসমানী লেখা থেকে একটি ছোট পাইথন ম্যাপিং দিয়ে সব ৬২৩৬ আয়াতের আনুমানিক বাংলা ফোনেটিক উচ্চারণ তৈরি করা হয়েছে। নিখুঁত তিলাওয়াতের জন্য অডিওই নির্ভরযোগ্য — সাইটে এটি স্পষ্টভাবে উল্লেখ আছে।",
              "A small Python mapping generates approximate Bengali phonetic pronunciation for all 6,236 ayahs from Uthmani text. The UI clearly notes that audio is authoritative for precise recitation."),

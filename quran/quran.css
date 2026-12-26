@@ -161,17 +161,6 @@
 .reader-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .reader-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
 
-.reader-bismillah {
-    text-align: center; padding: 24px 12px 18px;
-    border-bottom: 1px dashed var(--line); margin-bottom: 18px;
-}
-.arabic-bismillah {
-    font-family: 'Amiri', 'Noto Naskh Arabic', serif;
-    font-size: clamp(1.6rem, 4vw, 2.2rem); direction: rtl; color: var(--brand);
-    line-height: 2;
-}
-.bn-bismillah { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-
 .ayah-empty { padding: 40px 16px; text-align: center; color: var(--muted); }
 
 .ayah-list { display: flex; flex-direction: column; gap: 16px; }
@@ -217,9 +206,6 @@
 }
 .ayah-bn-phonetic {
     font-size: 1rem; color: var(--ink); line-height: 1.85;
-}
-.ayah-translit {
-    font-size: 0.9rem; color: var(--muted); font-style: italic; line-height: 1.7;
 }
 .ayah-translation {
     font-size: 1rem; color: var(--ink); line-height: 1.9;

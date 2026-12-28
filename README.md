@@ -40,7 +40,7 @@ cd "C:\Users\User\Documents\Default Project"
 python -m http.server 8000
 ```
 তারপর ব্রাউজারে খুলুন: **http://localhost:8000**  
-অথবা সরাসরি `index.html` খুললেও সব পেজ ও লিংক কাজ করবে।
+অথবা সরাসরি `index.html` ডাবল-ক্লিক করলেও সব পেজ ও লিংক কাজ করবে — **কুরআনের ১১৪টি সূরার তালিকা ও বাংলা উচ্চারণও সার্ভার ছাড়াই (`file://` মোডে)** লোড হয় (`quran/data/surahs-data.js` ও `bn-translit.js` স্ক্রিপ্ট বান্ডেলের মাধ্যমে)। আরবি টেক্সট ও বাংলা অনুবাদের জন্য ইন্টারনেটে ফ্রি `api.alquran.cloud` থেকে আসে (আগে খোলা সূরা ব্রাউজার ক্যাশ থেকে অফলাইনেও দেখা যায়)।
 
 ## মিডিয়া ও পেজ পুনরায় তৈরি
 ```powershell
@@ -49,6 +49,7 @@ python gallery/fetch_gallery.py    # গ্যালারির ৩০টি �
 python assets/make_media.py        # গ্রেডেড ছবি + ৮ সেকেন্ডের MP4 (imageio-ffmpeg)
 python assets/make_brand_assets.py # PWA আইকন ও OG কভার
 python quran/build_data.py         # ১১৪ সুরা + ৬২৩৬ আয়াতের বাংলা ফোনেটিক ডেটা
+python quran/build_local_js.py     # file:// মোডের জন্য স্ক্রিপ্ট বান্ডেল (surahs-data.js, bn-translit.js)
 python assets/build_pages.py       # শেয়ার্ড হেডার/ফুটার থেকে ৭টি রুট পেজ
 python assets/build_extras.py      # ব্লগ ও প্রজেক্ট ডিটেইল পেজ
 python assets/build_seo.py         # sitemap.xml, robots.txt, সার্চ ইনডেক্স

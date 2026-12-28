@@ -138,6 +138,37 @@
         return res.json();
     }
 
+    /* <script> দিয়ে লোকাল ডেটা লোড — file:// ডাবল-ক্লিকে ও fetch ব্লক হলে কাজ করে */
+    const scriptPromises = {};
+    function loadScriptOnce(src) {
+        if (!scriptPromises[src]) {
+            scriptPromises[src] = new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = src;
+                s.onload = () => resolve();
+                s.onerror = () => reject(new Error('Script load failed: ' + src));
+                document.head.appendChild(s);
+            });
+        }
+        return scriptPromises[src];
+    }
+
+    async function loadTransliteration() {
+        if (window.QURAN_BN_TRANSLIT && Object.keys(window.QURAN_BN_TRANSLIT).length) return window.QURAN_BN_TRANSLIT;
+        if (location.protocol === 'file:') {
+            await loadScriptOnce('data/bn-translit.js');
+            if (window.QURAN_BN_TRANSLIT) return window.QURAN_BN_TRANSLIT;
+            throw new Error('bn-translit.js empty');
+        }
+        try {
+            return await loadLocalJson('data/bn-translit.json');
+        } catch {
+            await loadScriptOnce('data/bn-translit.js');
+            if (window.QURAN_BN_TRANSLIT) return window.QURAN_BN_TRANSLIT;
+            throw new Error('bn-translit unavailable');
+        }
+    }
+
     /* -------------------- Surah list -------------------- */
 
     function renderSkeleton(count = 12) {
@@ -192,10 +223,13 @@
     async function initMeta() {
         renderSkeleton();
         try {
-            const [surahs, translit] = await Promise.all([
-                loadLocalJson('data/surahs.json'),
-                loadLocalJson('data/bn-translit.json')
-            ]);
+            const surahsPromise = Array.isArray(window.QURAN_SURAH_META) && window.QURAN_SURAH_META.length
+                ? Promise.resolve(window.QURAN_SURAH_META)
+                : (location.protocol === 'file:'
+                    ? loadScriptOnce('data/surahs-data.js').then(() => window.QURAN_SURAH_META)
+                    : loadLocalJson('data/surahs.json').catch(() =>
+                        loadScriptOnce('data/surahs-data.js').then(() => window.QURAN_SURAH_META)));
+            const [surahs, translit] = await Promise.all([surahsPromise, loadTransliteration()]);
             state.surahs = surahs;
             state.translit = translit;
             renderSurahGrid();
@@ -203,8 +237,8 @@
         } catch (e) {
             els.grid.innerHTML = '';
             showStatus(els.status, msg(
-                'স্থানীয় তথ্য লোড করা যায়নি। অনুগ্রহ করে HTTP সার্ভারের মাধ্যমে পেজটি খুলুন (python -m http.server)।',
-                'Could not load local data. Please open this page through an HTTP server (python -m http.server).'
+                'সূরার তথ্য ফাইল লোড করা যায়নি। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।',
+                'Could not load the surah data files. Please refresh the page and try again.'
             ), 'error');
         }
     }
@@ -223,10 +257,12 @@
 
     function closeReader() {
         els.split.classList.remove('open');
-        const u = new URL(window.location.href);
-        u.searchParams.delete('surah');
-        u.searchParams.delete('ayah');
-        window.history.replaceState({}, '', u.toString());
+        try {
+            const u = new URL(window.location.href);
+            u.searchParams.delete('surah');
+            u.searchParams.delete('ayah');
+            window.history.replaceState({}, '', u.toString());
+        } catch { /* file:// মোডে history সীমাবদ্ধ হতে পারে */ }
     }
 
     function ayahUrl(n, translation) {

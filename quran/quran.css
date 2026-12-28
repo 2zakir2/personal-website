@@ -280,7 +280,7 @@
 }
 .quran-player.open { transform: translateY(0); }
 .qp-inner {
-    max-width: var(--max); margin: 0 auto; padding: 12px 24px;
+    max-width: var(--max); margin: 0 auto; padding: 12px clamp(16px, 2.5vw, 44px);
     display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
 }
 .qp-meta { flex: 1 1 180px; min-width: 0; }

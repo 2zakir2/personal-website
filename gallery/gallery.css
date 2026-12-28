@@ -276,6 +276,9 @@ body.lightbox-open { overflow: hidden; }
 @media (min-width: 1180px) {
     .gallery-masonry { column-count: 4; }
 }
+@media (min-width: 1600px) {
+    .gallery-masonry { column-count: 5; }
+}
 @media (max-width: 720px) {
     .gallery-masonry { column-count: 2; column-gap: 12px; }
     .gallery-card { margin-bottom: 12px; }

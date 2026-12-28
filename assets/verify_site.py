@@ -18,7 +18,10 @@ for rel in pages:
     for attr, val in re.findall(r'(href|src)="([^"]+)"', text):
         if val.startswith(("http", "mailto:", "#", "data:")):
             continue
-        target = (base.parent / val.split("#")[0]).resolve()
+        clean = val.split("#")[0].split("?")[0]
+        if not clean:
+            continue
+        target = (base.parent / clean).resolve()
         if not target.exists():
             missing.append((rel, val))
     bn = re.findall(r'data-bn="([^"]*)"', text)

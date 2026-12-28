@@ -71,7 +71,7 @@ def chrome(page_id, title, desc, body, prefix="", extra_css="", extra_js="", act
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{p}assets/css/main.css">
+    <link rel="stylesheet" href="{p}assets/css/main.css?v=3">
     {extra_css.replace('{p}', p)}
 </head>
 <body data-page="{page_id}" data-root="{p}">
